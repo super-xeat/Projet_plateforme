@@ -78,3 +78,75 @@
     text-decoration: none;
     color: grey;
 }
+
+
+@media (max-width: 1024px) {
+    .footer {
+        flex-wrap: wrap;
+        height: auto;
+        gap: 2rem;
+    }
+
+    .footer1,
+    .footer2,
+    .footer3,
+    .footer4,
+    .footer5 {
+        flex: 1 1 30%;   
+    }
+}
+
+@media (max-width: 768px) {
+    .footer {
+        flex-wrap: wrap;
+        height: auto;
+        gap: 1.5rem 1rem;
+        margin-top: 2rem;
+        padding: 1rem;
+    }
+
+    .footer2,
+    .footer3,
+    .footer4,
+    .footer5 {
+        flex: 1 1 40%;
+    }
+
+    
+    .footer1 {
+        flex: 1 1 100%;
+    }
+
+    .footer h1 {
+        font-size: 1.1rem;
+        margin-bottom: 0.6rem;
+    }
+
+    .footer2 ul,
+    .footer3 ul,
+    .footer4 ul {
+        padding-left: 0;     
+    }
+
+    .footer2 li,
+    .footer3 li,
+    .footer4 li {
+        margin-bottom: 0.7rem;   
+    }
+
+    .footer6 {
+        padding: 1.5rem 1rem;
+        text-align: center;
+    }
+}
+
+
+@media (max-width: 480px) {
+    .footer1,
+    .footer2,
+    .footer3,
+    .footer4,
+    .footer5 {
+        flex: 1 1 100%;
+    }
+}

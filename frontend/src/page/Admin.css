@@ -101,3 +101,61 @@ body {
 .container button:hover {
     color: antiquewhite;
 }
+
+
+.menu-burger {
+    display: none; 
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    margin-right: 1rem;
+}
+
+
+.navbar_admin {
+    display: flex;
+    align-items: center;
+    
+}
+.navbar_admin h3 {
+    margin: 0; 
+}
+
+
+
+@media (max-width: 768px) {
+    
+    .menu-burger {
+        display: block; 
+        margin-bottom: 1rem;
+    }
+
+    .navbar_admin {
+        width: 100%;
+        left: 0;
+        top: 0;
+        height: 10vh;
+        padding-left: 1.5rem;
+        position: fixed; 
+        z-index: 100;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 10vh; 
+        left: -100%; 
+        width: 75%; 
+        height: 90vh; 
+        z-index: 99;
+        transition: left 0.3s ease-in-out; 
+    }
+
+    .sidebar.active {
+        left: 0;
+    }
+
+    .admin {
+        padding-top: 10vh; 
+        overflow-x: hidden;
+    }
+}

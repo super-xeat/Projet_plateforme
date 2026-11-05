@@ -10,13 +10,15 @@
     padding-left: 5px;
     padding-right: 5px;
     
-}
+} 
 
 .logo {
     color: red;
     font-size: 1.5rem;
     font-weight: 900;
+    text-decoration: none;
 }
+
 .navbar1 {
     display: flex;
     flex: 1;
@@ -45,4 +47,95 @@
 .navbar_catalogue {
     text-decoration: none;
     color: aliceblue;
+}
+
+.menu_hamburger {
+    display: none;
+    background: none;
+    color: grey;
+    border: none;
+    margin-right: 2rem;
+    margin-left: 0.5rem;
+}
+
+.sidebar_accueil {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    .navbar2 {
+        display: none;
+    }  
+
+    .menu_hamburger {
+        display: flex;
+    }
+
+    .navbar_catalogue {
+        display: flex;
+        align-items: center;
+    }
+
+    .sidebar_accueil {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 8vh;
+        left: 0;
+        width: 75%; 
+        max-width: 300px;
+        height: calc(100vh - 8vh); 
+        background-color: black;
+        border-right: 1px double grey;
+        border-bottom: 1px double grey;
+        box-sizing: border-box;
+        padding: 1.5rem;      
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out; 
+        z-index: 1000; 
+        overflow-y: auto; 
+    }
+
+    .recherche-navbar {
+        display: none;
+    }
+
+    .sidebar_accueil.ouvert {
+        transform: translateX(0%);
+    }
+
+    .logo_sidebar {
+        margin-top: 1rem;
+        color: red;
+        font-size: 2rem; 
+        font-weight: 900;
+        text-decoration: none;
+        border-bottom: 2px solid grey;
+    }
+
+    .recherche-navbar_sidebar {
+        width: 100%;
+        margin-top: 1rem;
+    }
+
+    .sidebar_accueil1 {
+        margin-top: 2rem;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem; 
+    }
+
+    .navbar_catalogue_sidebar,
+    .sidebar_panier,
+    .sidebar_profil {
+        font-size: 1.2rem; 
+        text-decoration: none;
+        font-weight: 600;
+        color: grey;
+        margin-top: 2rem;
+    }
+
+    
 }

@@ -231,3 +231,132 @@
 .categorie_titre:hover {
     color: rgb(246, 114, 114);
 }
+
+/* ------------------------------------responsive */
+
+
+@media (max-width: 1024px) {
+    .liste_categorie_accueil {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3%;
+    }
+
+    .categorie_titre {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 768px) {
+
+
+    .accueil {
+        background-size: cover;
+        background-position: center;
+        padding: 0.5rem;
+    }
+
+    .accueil_page1 {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .link_accueil {
+        width: auto;
+        margin-left: 0.5rem;
+    }
+
+    .accueil1 {
+        padding: 1rem;
+        gap: 1.2rem;
+        align-items: center;
+        text-align: center;
+        flex: none;
+    }
+
+    .accueil-titre2 {
+        font-size: 1.3rem;
+    }
+
+    .accueil-bouton {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+    }
+
+    .accueil-bouton button {
+        width: 100%;
+        height: 7vh;
+        min-height: 48px;   
+    }
+
+    .accueil2 {
+        flex: none;
+        width: 100%;
+        padding-bottom: 1.5rem;
+    }
+
+    .formulaire_accueil {
+        width: 100%;
+        height: auto;
+        padding: 0.8rem;
+    }
+
+    .formulaire_accueil button {
+        height: 6vh;
+        min-height: 48px;
+    }
+
+    .accueil3 {
+        height: auto;
+        min-height: 100vh;
+        padding: 4% 4% 8%;
+    }
+
+    .accueil3_titre {
+        margin-top: 1rem;
+        font-size: 1.6rem;
+    }
+
+    .liste_categorie_accueil {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 2% 0;
+    }
+
+    .categorie_card_accueil {
+        height: 22vh;
+        min-height: 160px;
+    }
+
+    .categorie_titre {
+        font-size: 1.5rem;
+        left: 0.8rem;
+        bottom: 0.8rem;
+    }
+}
+
+
+@media (max-width: 480px) {
+    .accueil-titre2 {
+        font-size: 1.1rem;
+    }
+
+    .titre-form {
+        font-size: 1.2rem;
+    }
+
+    .formulaire_accueil input {
+        height: 44px;
+    }
+
+    .categorie_titre {
+        font-size: 1.25rem;
+    }
+}
+
+@media (hover: none) {
+    .categorie_card_accueil:hover .categorie_img {
+        transform: none;
+    }
+}

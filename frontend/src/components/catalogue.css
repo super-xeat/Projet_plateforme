@@ -192,3 +192,44 @@
 .augmente:hover {
     color: white;
 }
+
+
+@media (max-width: 768px) {
+    .catalogue {
+        padding: 1rem 0.5rem;
+        background-size: cover;
+    }
+
+    .categorie_catalogue {
+        overflow-x: auto;
+    }
+
+    .recherche_catalogue {
+        width: 100%;
+    }
+
+    .recherche_catalogue input {
+        width: 82%;
+        height: 40px;
+    }
+
+    .search_btn {
+        width: 18%;
+        height: 40px;
+    }
+
+    .listeproduct {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.2rem;
+    }
+
+    .panier_btn {
+        padding: 0.8rem;
+        align-items: center;
+    }
+
+    .btn_pagination {
+        margin: 1.5rem 0.5rem;
+    }
+
+}

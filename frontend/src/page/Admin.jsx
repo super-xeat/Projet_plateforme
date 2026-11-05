@@ -10,17 +10,17 @@ import { LuLayoutDashboard } from "react-icons/lu";
 import { GoListOrdered } from "react-icons/go";
 import { IoIosCreate } from "react-icons/io";
 import { RiComputerLine } from "react-icons/ri";
-
+import { AiOutlineMenu } from "react-icons/ai";
 
 export default function Admin() {
 
     const {profil} = useAuth()
     const [Actifpage, setActifpage] = useState('profil')
-    
+    const [menuOpen, setMenuOpen] = useState(false);
 
     return (
         <div className="admin">
-            <div className="sidebar">
+            <div className={`sidebar ${menuOpen ? 'active' : ''}`}>
                 <div className="sidebar2">
                     <h1><strong>Auto</strong>piece</h1>
                     <p>panel admin</p>
@@ -28,19 +28,19 @@ export default function Admin() {
                     <hr />
                     
                     <div className="container">
-                        <button onClick={()=>setActifpage('profil')}>
+                        <button onClick={()=>{setActifpage('profil'); setMenuOpen(false);}}>
                             <LuLayoutDashboard size={25} className="btn_admin1"/>
                             Profil & tableau de bord
                         </button>
-                        <button onClick={()=>setActifpage('commande')}>
+                        <button onClick={()=>{setActifpage('commande'); setMenuOpen(false);}}>
                             <GoListOrdered size={25} className="btn_admin1"/>
                             Gestion des Commande
                         </button>
-                        <button onClick={()=>setActifpage('creation')}>
+                        <button onClick={()=>{setActifpage('creation'); setMenuOpen(false);}}>
                             <IoIosCreate size={25} className="btn_admin1"/>
                             gestion création
                         </button>
-                        <button onClick={()=>setActifpage('site')}>
+                        <button onClick={()=>{setActifpage('site'); setMenuOpen(false);}}>
                             <RiComputerLine size={25} className="btn_admin1"/>
                             gestion du site
                         </button>
@@ -53,6 +53,10 @@ export default function Admin() {
             </div>
              
             <div className="navbar_admin">
+                <AiOutlineMenu 
+                    className="menu-burger" 
+                    onClick={() => setMenuOpen(!menuOpen)} 
+                />
                 <h3>Admin/ {Actifpage}</h3>
             </div>
 

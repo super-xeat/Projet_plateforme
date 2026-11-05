@@ -247,3 +247,91 @@ hr {
     margin-right: 1rem;
 }
 
+/* ========================================= */
+/* --- AJOUTS POUR LE RESPONSIVE (MOBILE) -- */
+/* ========================================= */
+
+@media screen and (max-width: 768px) {
+    /* --- Espace Client --- */
+    .component_profil {
+        padding: 1rem;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .client_profil {
+        margin-left: 0;
+    }
+
+    .component_profil button {
+        font-size: 1rem; /* Réduit un peu la taille de la police */
+        margin-right: 0.5rem;
+    }
+
+    .barre_profil {
+        width: 100%;
+    }
+
+    .formulaire_profil input {
+        width: 100%; /* Prend toute la largeur sur mobile */
+    }
+
+    .formulaire_profil button {
+        width: 100%;
+    }
+
+    /* --- Espace Admin --- */
+    .component_admin {
+        position: relative; /* Annule l'absolute qui casse l'affichage mobile */
+        left: 0;
+        width: 100%;
+        padding: 1rem;
+        box-sizing: border-box;
+        margin-top: 2rem;
+        top: 0;
+    }
+
+    .formulaire_profil_admin button {
+        width: 100%;
+    }
+
+    /* --- Statistiques Admin --- */
+    .bull_stat {
+        flex-direction: column; /* Empile les bulles de stats verticalement */
+        gap: 1rem;
+    }
+
+    .bull_stat div {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* --- Tableaux (Commandes & Stats) --- */
+    table {
+        display: block;
+        overflow-x: auto; /* Permet de scroller le tableau horizontalement s'il déborde */
+        white-space: nowrap;
+        width: 100%;
+    }
+
+    /* --- Liste des produits dans la commande --- */
+    .commandefiltre_prod {
+        flex-direction: column; /* Empile l'image, le titre et le prix */
+        height: auto;
+        align-items: flex-start;
+        padding: 1rem;
+        gap: 0.5rem;
+    }
+
+    .comfiltre1 {
+        width: 100%;
+    }
+
+    .commandefiltre_title {
+        font-size: 1.2rem;
+    }
+
+    .commandefiltre_btn {
+        margin-top: 1rem;
+    }
+}

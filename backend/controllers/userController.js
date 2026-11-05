@@ -18,7 +18,7 @@ export const userController = async(req, res) => {
 
             return res.status(500).json({'erreur': 'il manque des champs'})
         }
-        const newuser = await UserService_create(nom, prenom, email, mot_de_passe, adresse, pseudo)
+        await UserService_create(nom, prenom, email, mot_de_passe, adresse, pseudo)
 
         return res.status(201).json({'message': 'user créer'})
         
