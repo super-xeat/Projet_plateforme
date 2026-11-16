@@ -120,3 +120,61 @@
   background-color: rgb(31, 31, 31);
   color: grey;
 }
+
+/* ===================== RESPONSIVE ===================== */
+
+@media (max-width: 1024px) {
+    .admin-select {
+        width: 30%;
+    }
+}
+
+@media (max-width: 768px) {
+    .Admin_creation {
+        position: static;
+        width: 100%;
+        max-height: none;
+        padding: 1rem;
+    }
+
+    .conteneur1 h1 {
+        font-size: 1.4rem;
+    }
+
+    .admin_creation_ajout_product {
+        height: auto;
+    }
+
+    /* Les champs passent à la ligne au lieu de s'écraser */
+    .input-group {
+        flex-wrap: wrap;
+        height: auto;
+    }
+
+    .input-group input {
+        width: 100%;
+        height: 40px;
+    }
+
+    .admin-select {
+        flex: 1;
+        width: auto;
+        min-width: 40%;
+        height: 40px;
+    }
+
+    .conteneur2 select {
+        width: auto;
+    }
+
+    .btn-submit {
+        padding: 0.6rem 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-select,
+    .btn-submit {
+        width: 100%;
+    }
+}

@@ -113,7 +113,7 @@ export default function Catalogue() {
                             </Link> 
                             <div className="panier_btn">
                                 <h2>{product.price} €</h2>
-                                <button onClick={()=>Ajouter_Panier(product.id_product, 1, profil.id)} className="btn_ajouter">+ Panier</button>
+                                <button onClick={()=> profil ? Ajouter_Panier(product.id_product, 1, profil.id) : navigate('/login')} className="btn_ajouter">+ Panier</button>
                             </div> 
                         </div>
                     ))}

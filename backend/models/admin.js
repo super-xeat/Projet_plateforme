@@ -85,7 +85,7 @@ const sql_commande = `SELECT commande.id_commande,
 export const obtenir_commande = async() => {
     const [result] = await db.query(sql_commande)
     return result
-}
+} 
 
 
 const sql_modify_commande = `UPDATE commande SET statut = ? WHERE id_commande = ?`

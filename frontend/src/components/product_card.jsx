@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/authcontexte";
 import { Link } from "react-router-dom";
 import './product_card.css'
@@ -14,6 +14,16 @@ export default function ProductCard() {
 
     const {profil, Ajouter_Panier} = useAuth()
     const {id_product} = useParams()
+    const navigate = useNavigate()
+
+
+    function Handle_ajouter() {
+        if (!profil) {
+            navigate('/login')
+            return
+        }
+        Ajouter_Panier(id_product, chiffre, profil.id)
+    }
 
     async function ProductCard_detail(id_product) {
         try {
@@ -53,16 +63,16 @@ export default function ProductCard() {
                                 
                                 <div className="container_product2">
                                     <div className="stock_selector">
-                                        <button onClick={()=>setchiffre(chiffre - 1)}>-</button>
+                                        <button onClick={()=>setchiffre(chiffre - 1)} disabled={chiffre <= 0}>-</button>
                                         <span>{chiffre}</span>
-                                        <button onClick={()=>setchiffre(chiffre + 1)}>+</button>
+                                        <button onClick={()=>setchiffre(chiffre + 1)} disabled={chiffre >= Number(product.stock)}>+</button>
                                     </div>
 
-                                    <button className="btn_panier" onClick={()=>Ajouter_Panier(id_product, chiffre, profil.id)}>Ajouter au panier</button>
+                                    <button className="btn_panier" onClick={Handle_ajouter} disabled={profil && chiffre <= 0}>Ajouter au panier</button>
                                 </div>               
                             </div>
                             
-                            <Link to={'/panier'} className="voir_panier">voir le panier</Link>
+                            <Link to={profil ? '/panier' : '/login'} className="voir_panier">voir le panier</Link>
                         </div>
                         
                     </div>

@@ -181,7 +181,7 @@ export default function Panier() {
                         <div className="formulaire2">
                             <div className="sous-total">
                                 <p>sous-total</p>
-                                <p>{result}</p>
+                                <p>{result.toFixed(2)}</p>
                             </div>
                             <div className="livraison">
                                 <p>livraison</p>
@@ -192,7 +192,7 @@ export default function Panier() {
                         <div className="formulaire3">
                             <div className="total">
                                 <p>Total TTC</p>
-                                <p>{result}</p>
+                                <p>{result.toFixed(2)}</p>
                             </div>
                             <div className="btn-commande">
                                 <button onClick={()=>Create_commande()}>Passez commande</button>

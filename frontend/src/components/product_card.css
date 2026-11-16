@@ -16,8 +16,14 @@
 h5 {
     color: yellow;
 }
+/* Toutes les images ont la même taille, quel que soit leur format d'origine :
+   le cadre est carré et l'image est recadrée pour le remplir */
 .image_product {
     width: 45%;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    flex-shrink: 0;
+    align-self: flex-start;
     border-radius: 12px;
     object-fit: cover;
 }
@@ -65,8 +71,13 @@ h5 {
     cursor: pointer;
 }
 
-.stock_selector button:hover {
+.stock_selector button:hover:not(:disabled) {
     background-color: #555;
+}
+
+.stock_selector button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
 }
 
 .stock_selector span {
@@ -85,8 +96,13 @@ h5 {
     cursor: pointer;
 }
 
-.btn_panier:hover {
+.btn_panier:hover:not(:disabled) {
     background-color: #c9303d;
+}
+
+.btn_panier:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
 }
 
 
@@ -123,4 +139,74 @@ h5 {
     border: 1px solid gray;
     margin-bottom: 1rem;
     padding: 1rem;
+}
+
+
+/* ===================== RESPONSIVE ===================== */
+
+@media (max-width: 768px) {
+    .Product_card {
+        padding: 1.5rem 1rem;
+    }
+
+    /* Image au-dessus, informations en dessous */
+    .product {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .image_product {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        max-height: 50vh;
+    }
+
+    .name {
+        font-size: 1.4rem;
+    }
+
+    .price {
+        font-size: 1.6rem;
+    }
+
+    .container_product2 {
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    .voir_panier {
+        font-size: 1.1rem;
+        text-align: center;
+    }
+
+    .button_mode {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .button_mode button {
+        margin-right: 0.5rem;
+        padding: 0.5rem 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container_product2 {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .stock_selector {
+        justify-content: space-between;
+    }
+
+    .btn_panier {
+        width: 100%;
+    }
+
+    .button_mode button {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.9rem;
+    }
 }

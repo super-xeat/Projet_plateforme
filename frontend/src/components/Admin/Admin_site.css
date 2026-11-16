@@ -155,3 +155,54 @@ thead th, tbody td , tfoot td {
     height: 100%;
     object-fit: cover;
 }
+
+/* ===================== RESPONSIVE ===================== */
+
+@media (max-width: 768px) {
+    .product_admin_site {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 1rem;
+    }
+
+    .btn_admin {
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    .cate_container {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    /* Les tableaux défilent horizontalement au lieu de déborder */
+    .product_admin_site table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .ligne1_image {
+        width: 60px;
+        height: 45px;
+        margin-right: 0.75rem;
+        margin-left: 0.5rem;
+    }
+
+    .user_h2 {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .ligne1 {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .ligne1_image {
+        margin: 0;
+    }
+}
