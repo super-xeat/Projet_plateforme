@@ -25,7 +25,6 @@ jest.mock('../models/admin.js', () => ({
     modify_commande: jest.fn()
 }))
 
-// Remet la mémoire des espions à zéro avant chaque test
 beforeEach(() => {
     jest.clearAllMocks()
 })

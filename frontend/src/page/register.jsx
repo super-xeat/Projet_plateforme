@@ -13,7 +13,7 @@ export default function Register() {
     })
     const [erreurEmail, setErreurEmail] = useState('')
 
-    // texte@domaine.extension : pas d'espace, un seul @, au moins 2 lettres après le dernier point
+    
     const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
     function verifierEmail(email) {

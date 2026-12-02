@@ -1,9 +1,5 @@
-# Lance toute l'application avec : docker compose up --build
-# Les identifiants de la base Docker sont dans le fichier .env à la racine (non versionné).
-
 services:
 
-  # ---------- Base de données MySQL ----------
   mysql:
     image: mysql:8.0
     environment:
@@ -12,18 +8,14 @@ services:
       MYSQL_USER: ${MYSQL_USER}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     volumes:
-      # Les données sont gardées entre deux redémarrages
       - mysql_data:/var/lib/mysql
-      # Au tout premier démarrage, la base est remplie avec database.sql
       - ./database.sql:/docker-entrypoint-initdb.d/database.sql:ro
     healthcheck:
-      # Le backend attend que MySQL réponde avant de démarrer
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
       interval: 5s
       timeout: 5s
       retries: 20
 
-  # ---------- API Express ----------
   backend:
     build: ./backend
     ports:
@@ -31,22 +23,18 @@ services:
     volumes:
       - ./backend:/app
       - /app/node_modules
-    # SECRET_KEY vient du .env du backend…
     env_file:
       - ./backend/.env
-    # …mais la connexion à la base pointe vers le conteneur mysql
     environment:
       DB_HOST: mysql
       DB_USER: ${MYSQL_USER}
       DB_PASSWORD: ${MYSQL_PASSWORD}
       DB_NAME: ${MYSQL_DATABASE}
-    # -L : nodemon surveille les fichiers par scrutation (nécessaire sous Windows)
     command: ["npx", "nodemon", "-L", "app.js"]
     depends_on:
       mysql:
         condition: service_healthy
 
-  # ---------- Front React (Vite) ----------
   frontend:
     build: ./frontend
     ports:

@@ -83,6 +83,14 @@ export default function Authprovider({children}) {
         }
     }
 
+    async function Logout() {
+        await fetch('http://localhost:8000/api/user/logout', {
+            method: 'POST',
+            credentials: 'include'
+        })
+        setprofil(null)
+    }
+
     async function Get_categorie() {
         try {
             const response = await fetch('http://localhost:8000/api/product/obtenir_categorie', {
@@ -176,6 +184,7 @@ export default function Authprovider({children}) {
     return(
         <authContext.Provider value={{
             Login, 
+            Logout,
             profil, 
             Get_categorie,
             listeCategorie,

@@ -3,13 +3,14 @@ import { useState, useEffect } from "react"
 import { useSearchParams } from "react-router-dom"
 import { VscChevronRightCompact } from "react-icons/vsc";
 import { VscChevronLeftCompact } from "react-icons/vsc";
+import { useNavigate } from "react-router-dom";
 import './profil.css'
 
 
 
 export default function Profil({onmode}) {
 
-    const {profil} = useAuth()
+    const {profil, Logout} = useAuth()
     const [mode, setmode] = useState('profil')
     const [userprofil, setuserprofil] = useState({})
     const [modeadmin, setmodeadmin] = useState('profil_admin')
@@ -29,6 +30,7 @@ export default function Profil({onmode}) {
     const [idorder, setidorder] = useState(null)
 
     const page = parseInt(useparam.get('page')) || 1
+    const navigate = useNavigate()
 
     async function recup_profil(id_user) {
         
@@ -204,7 +206,9 @@ export default function Profil({onmode}) {
                     <h3 className="profil_title1">---- Mon compte</h3>
                     <h3 className="profil_title2">{userprofil.pseudo ?? profil?.pseudo}</h3>
                     <p className="profil_title3">{userprofil.email ?? profil?.email}</p>
-
+                    <button onClick={async () => { await Logout(); navigate('/') }}>
+                        Se déconnecter
+                    </button>
                     <div className="client_profil">
                         <button onClick={()=>{setmode('profil'), setouvert(null), setidorder(null)}}>profil</button>
                         <button onClick={()=>{setmode('commande passé'), setouvert(null), setidorder(null)}}>commande passé</button>
@@ -344,7 +348,9 @@ export default function Profil({onmode}) {
                 <div className="component_admin">
                     <h1 className="profil_title_admin">{userprofil.pseudo ?? profil.pseudo}</h1>
                     <h2 className="profil_title_admin2">{userprofil.email ?? profil.email}</h2>
-                    
+                    <button onClick={async () => { await Logout(); navigate('/') }}>
+                        Se déconnecter
+                    </button>
                     <div className="btn_profil_selection">
                         <button onClick={()=>setmodeadmin('profil_admin')} style={{
                             color : modeadmin === 'profil_admin' ? 'white' : 'grey'
