@@ -17,7 +17,8 @@
   "scripts": {
     "start": "node app.js",
     "dev": "nodemon app.js",
-    "test": "jest"
+    "test": "jest",
+    "importer-bdd": "node database/importer-aiven.js"
   },
   "keywords": [],
   "author": "",
