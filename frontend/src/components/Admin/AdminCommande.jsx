@@ -1,14 +1,14 @@
 import { useState, useEffect } from 'react'
-import './Admin_commande.css'
+import './AdminCommande.css'
 
 
 
-export default function Admin_commande() {
+export default function AdminCommande() {
 
-    const [commande, setcommande] = useState([])
+    const [commande, setCommande] = useState([])
     
 
-    async function obtenir_commande() {
+    async function obtenirCommande() {
         try {
             const response = await fetch('/api/admin/obtenir_commande', {
                 method: 'GET',
@@ -17,7 +17,7 @@ export default function Admin_commande() {
 
             if (response.ok) {
                 const data = await response.json()
-                setcommande(data.commande)
+                setCommande(data.commande)
             }
 
         } catch (error) {
@@ -25,7 +25,7 @@ export default function Admin_commande() {
         }
     }
 
-    async function modify_commande(statut, id_commande) {
+    async function modifyCommande(statut, id_commande) {
         try {
             const response = await fetch(`/api/admin/modify_commande/${id_commande}`, {
                 method: 'PATCH',
@@ -37,7 +37,7 @@ export default function Admin_commande() {
             })
             if (response.ok) {
                 alert('statut modifié')
-                obtenir_commande()
+                obtenirCommande()
             }
         } catch (error) {
             console.log('error :', error)
@@ -45,7 +45,7 @@ export default function Admin_commande() {
     }
 
     useEffect(()=> {
-        obtenir_commande()
+        obtenirCommande()
     }, [])
 
 
@@ -73,7 +73,7 @@ export default function Admin_commande() {
                                 <select
                                     className='select_commande'
                                     value={c.statut}
-                                    onChange={(e) => modify_commande(e.target.value, c.id_commande)}
+                                    onChange={(e) => modifyCommande(e.target.value, c.id_commande)}
                                 >
                                     <option value="en cours">En cours</option>
                                     <option value="expédié">Expédié</option>

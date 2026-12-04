@@ -1,52 +1,52 @@
 import { useState, useEffect } from "react";
-import { useAuth } from "../../context/authcontexte";
-import './Admin_creation.css';
-import Ajout_produit from "../Admin/Ajout_produit";
+import { useAuth } from "../../context/AuthContext";
+import './AdminCreation.css';
+import AjoutProduit from "./AjoutProduit";
 import { IoIosArrowDown } from "react-icons/io";
 import { IoClose } from "react-icons/io5";
 
 
 export default function AdminCreation() {
 
-    const [annees, setannees] = useState('')
-    const [marque, setmarque] = useState('')
-    const [model, setmodel] = useState('')
-    const [idmarque, setidmarque] = useState('')
+    const [annees, setAnnees] = useState('')
+    const [marque, setMarque] = useState('')
+    const [model, setModel] = useState('')
+    const [idMarque, setIdMarque] = useState('')
 
-    const [idmodel, setidmodel] = useState('')
-    const [nameVoiture, setnameVoiture] = useState('')
-    const [idannees, setidannees] = useState('')
+    const [idModel, setIdModel] = useState('')
+    const [nameVoiture, setNameVoiture] = useState('')
+    const [idAnnees, setIdAnnees] = useState('')
 
-    const [Ajoutproduit, setAjoutproduit] = useState(false)
+    const [ajoutProduit, setAjoutProduit] = useState(false)
 
-    const [ouvert, setouvert] = useState({
+    const [ouvert, setOuvert] = useState({
         annees: false,
         marque: false,
         model: false,
         vehicule: false
     })
 
-    const {Get_marque, 
-        listemarque, 
-        Get_model, 
-        listemodel, 
-        Get_annees, 
-        listeannees,
+    const {getMarque, 
+        listeMarque, 
+        getModel, 
+        listeModel, 
+        getAnnees, 
+        listeAnnees,
         listeVehicule
       } = useAuth()
 
 
     useEffect(()=> {
-        Get_marque()
-        Get_model()
-        Get_annees()
+        getMarque()
+        getModel()
+        getAnnees()
     }, [])
 
     function toggle(nom) {
-        setouvert({...ouvert, [nom]: !ouvert[nom]})
+        setOuvert({...ouvert, [nom]: !ouvert[nom]})
     }
 
-    async function Creation_annees(annees) {
+    async function creationAnnees(annees) {
         try {
             const response = await fetch('/api/admin/creation_annees', {
                 method: 'POST',
@@ -66,7 +66,7 @@ export default function AdminCreation() {
     }
 
 
-    async function Creation_marque(marque) {
+    async function creationMarque(marque) {
         try {
             const response = await fetch('/api/admin/creation_marque', {
                 method: 'POST',
@@ -85,7 +85,7 @@ export default function AdminCreation() {
         }
     }
 
-    async function Creation_model(model, idmarque) {
+    async function creationModel(model, idMarque) {
         try {
             const response = await fetch('/api/admin/creation_model', {
                 method: 'POST',
@@ -93,7 +93,7 @@ export default function AdminCreation() {
                 headers: {'content-type': 'application/json'},
                 body: JSON.stringify({
                     model: model,
-                    id_marque: idmarque
+                    id_marque: idMarque
                 })
             })
 
@@ -105,7 +105,7 @@ export default function AdminCreation() {
         }
     }
 
-    async function Creation_vehicule(namevoiture, idmodel, idannees) {
+    async function creationVehicule(namevoiture, idModel, idAnnees) {
 
         try {
             const response = await fetch('/api/admin/creation_vehicule', {
@@ -114,8 +114,8 @@ export default function AdminCreation() {
                 credentials: 'include',
                 body: JSON.stringify({
                     name: namevoiture,
-                    id_model: idmodel,
-                    id_annees: idannees
+                    id_model: idModel,
+                    id_annees: idAnnees
                 })
             })
 
@@ -127,35 +127,35 @@ export default function AdminCreation() {
         }
     }
 
-    const Handlesubmit = (e, value) => {
+    const handleSubmit = (e, value) => {
         
         e.preventDefault()
-        if (value === 'annees') { Creation_annees(annees); setannees('')}
-        if (value === 'marque') { Creation_marque(marque); setmarque('')}
+        if (value === 'annees') { creationAnnees(annees); setAnnees('')}
+        if (value === 'marque') { creationMarque(marque); setMarque('')}
     }
 
-    const Handlemodel = (e) => {
+    const handleModel = (e) => {
         
-        if (!model || !idmarque) {
+        if (!model || !idMarque) {
             alert('il manque un champs')
         } else {
             e.preventDefault()
-            Creation_model(model, idmarque)
-            setmodel('')
-            setidmarque('')
+            creationModel(model, idMarque)
+            setModel('')
+            setIdMarque('')
         }
     }
 
-    const Handlevehicule = (e) => {
+    const handleVehicule = (e) => {
 
-        if (!nameVoiture || !idmodel || !idannees) {
+        if (!nameVoiture || !idModel || !idAnnees) {
             alert('il manque un champs')
         } else {
             e.preventDefault()
-            Creation_vehicule(nameVoiture, idmodel, idannees)
-            setnameVoiture('')
-            setidannees('')
-            setidmodel('')
+            creationVehicule(nameVoiture, idModel, idAnnees)
+            setNameVoiture('')
+            setIdAnnees('')
+            setIdModel('')
         }
     }
 
@@ -168,21 +168,21 @@ export default function AdminCreation() {
                 <p>Ajouter des données dans votre bdd ou dans votre catalogue</p>
             </div>
             
-            {Ajoutproduit === true ? (
+            {ajoutProduit === true ? (
                 <div className="admin_creation_ajout_product">
-                    <Ajout_produit onbutton={setAjoutproduit}/>                  
+                    <AjoutProduit onButton={setAjoutProduit}/>                  
                 </div>
             ) : (
-                <button onClick={()=>setAjoutproduit(true)} className="button1">
+                <button onClick={()=>setAjoutProduit(true)} className="button1">
                     Ajouter un produit
                 </button>
             )}
 
             <div className="forms-grid">
-                <form onSubmit={(e) => Handlesubmit(e, 'annees')}>
+                <form onSubmit={(e) => handleSubmit(e, 'annees')}>
                     <div className="input-group">
                         <input 
-                            onChange={(e) => setannees(e.target.value)} 
+                            onChange={(e) => setAnnees(e.target.value)} 
                             value={annees} 
                             type="text" 
                             placeholder="Ex: 2024" 
@@ -199,7 +199,7 @@ export default function AdminCreation() {
                     </div>
                     {ouvert.annees && (
                         <ul className="items-list">
-                        {listeannees.map((item) => (
+                        {listeAnnees.map((item) => (
                             <li key={item.id_annees}>{item.name}</li>
                         ))}
                         </ul>
@@ -208,9 +208,9 @@ export default function AdminCreation() {
                     
                 </form>
 
-                <form onSubmit={(e)=>Handlesubmit(e, 'marque')}>
+                <form onSubmit={(e)=>handleSubmit(e, 'marque')}>
                     <div className="input-group">
-                        <input onChange={(e)=>setmarque(e.target.value)} value={marque} type="text" placeholder="ajouter une marque"/>
+                        <input onChange={(e)=>setMarque(e.target.value)} value={marque} type="text" placeholder="ajouter une marque"/>
                         <button 
                             type="button" 
                             className="btn-icon" 
@@ -223,7 +223,7 @@ export default function AdminCreation() {
                     </div>
                     {ouvert.marque && (
                         <ul className="items-list">
-                        {listemarque.map((item) => (
+                        {listeMarque.map((item) => (
                             <li key={item.id_marque}>{item.name}</li>
                         ))}
                         </ul>
@@ -232,11 +232,11 @@ export default function AdminCreation() {
                     
                 </form>
 
-                <form onSubmit={Handlemodel}>
+                <form onSubmit={handleModel}>
                     <div className="input-group">
-                        <input onChange={(e)=>setmodel(e.target.value)} value={model} type="text" placeholder="ajouter un model"/>
-                        <select onChange={(e)=>setidmarque(e.target.value)} value={idmarque} className="admin-select">
-                            {listemarque?.map((marque)=> (
+                        <input onChange={(e)=>setModel(e.target.value)} value={model} type="text" placeholder="ajouter un model"/>
+                        <select onChange={(e)=>setIdMarque(e.target.value)} value={idMarque} className="admin-select">
+                            {listeMarque?.map((marque)=> (
                                 <option value={marque.id_marque} key={marque.id_marque}>{marque.name}</option>
                             ))}
                         </select>
@@ -244,19 +244,19 @@ export default function AdminCreation() {
                     </div>
                 </form>
 
-                <form onSubmit={Handlevehicule}>
+                <form onSubmit={handleVehicule}>
                     <div className="input-group">
-                        <input onChange={(e)=>setnameVoiture(e.target.value)} type="text" value={nameVoiture} placeholder="Ex: 2.0 HDi 150ch"/>
+                        <input onChange={(e)=>setNameVoiture(e.target.value)} type="text" value={nameVoiture} placeholder="Ex: 2.0 HDi 150ch"/>
 
-                        <select onChange={(e)=>setidmodel(e.target.value)} value={idmodel} className="admin-select">
-                            {listemodel.map((model)=> (
+                        <select onChange={(e)=>setIdModel(e.target.value)} value={idModel} className="admin-select">
+                            {listeModel.map((model)=> (
                                 <option key={model.id_model} value={model.id_model}>
                                     {model.marque_name} {model.model_name} 
                                 </option>
                             ))}
                         </select>
-                        <select onChange={(e)=>setidannees(e.target.value)} value={idannees} className="admin-select">
-                            {listeannees.map((annees)=>(
+                        <select onChange={(e)=>setIdAnnees(e.target.value)} value={idAnnees} className="admin-select">
+                            {listeAnnees.map((annees)=>(
                                 <option value={annees.id_annees} key={annees.id_annees}>
                                     {annees.name}
                                 </option>

@@ -1,38 +1,38 @@
-import { useAuth } from "../context/authcontexte"
+import { useAuth } from "../context/AuthContext"
 import { useState, useEffect } from "react"
 import { useSearchParams } from "react-router-dom"
 import { VscChevronRightCompact } from "react-icons/vsc";
 import { VscChevronLeftCompact } from "react-icons/vsc";
 import { useNavigate } from "react-router-dom";
-import './profil.css'
+import './Profil.css'
 
 
 
-export default function Profil({onmode}) {
+export default function Profil({onMode}) {
 
-    const {profil, Logout} = useAuth()
-    const [mode, setmode] = useState('profil')
-    const [userprofil, setuserprofil] = useState({})
-    const [modeadmin, setmodeadmin] = useState('profil_admin')
+    const {profil, logout} = useAuth()
+    const [mode, setMode] = useState('profil')
+    const [userProfil, setUserProfil] = useState({})
+    const [modeAdmin, setModeAdmin] = useState('profil_admin')
 
-    const [nbcommande, setnbcommande] = useState(null)
-    const [stock, setstock] = useState(null)
-    const [chiffre, setchiffre] = useState(null)
-    const [prodstock, setprodstock] = useState([])
+    const [nbCommande, setNbCommande] = useState(null)
+    const [stock, setStock] = useState(null)
+    const [chiffreAffaire, setChiffreAffaire] = useState(null)
+    const [prodStock, setProdStock] = useState([])
 
-    const [user, setuser] = useState({})
-    const [useparam, setuseparam] = useSearchParams()
+    const [user, setUser] = useState({})
+    const [searchParams, setSearchParams] = useSearchParams()
 
-    const [cours, setcours] = useState(null)
-    const [passer, setpasser] = useState(null)
+    const [cours, setCours] = useState(null)
+    const [passer, setPasser] = useState(null)
 
-    const [ouvert, setouvert] = useState(null)
-    const [idorder, setidorder] = useState(null)
+    const [ouvert, setOuvert] = useState(null)
+    const [idOrder, setIdOrder] = useState(null)
 
-    const page = parseInt(useparam.get('page')) || 1
+    const page = parseInt(searchParams.get('page')) || 1
     const navigate = useNavigate()
 
-    async function recup_profil(id_user) {
+    async function recupProfil(id_user) {
         
         try {
             const response = await fetch(`/api/user/obtenir_user/${id_user}`, {
@@ -42,14 +42,14 @@ export default function Profil({onmode}) {
             if (response.ok) {
                 const data = await response.json()
                 console.log('data', data)
-                setuserprofil(data.user)
+                setUserProfil(data.user)
             }
         } catch (error) {
             console.log('erreur :', error)
         }
     }
 
-    async function update_profil(id_user) {
+    async function updateProfil(id_user) {
         try {
             const response = await fetch(`/api/user/update_profil/${id_user}`, {
                 method: 'PATCH',
@@ -67,7 +67,7 @@ export default function Profil({onmode}) {
         }
     }
 
-    async function nb_commande() {
+    async function getNbCommande() {
         try {
             const response = await fetch(`/api/admin/nb_commande`, {
                 method: 'GET',
@@ -75,14 +75,14 @@ export default function Profil({onmode}) {
             })
             if (response.ok) {
                 const data = await response.json()
-                setnbcommande(data.nb_commande)
+                setNbCommande(data.nb_commande)
             }
         } catch (error) {
             console.log('erreur :', error)
         }
     }
 
-    async function chiffre_affaire() {
+    async function getChiffreAffaire() {
         try {
             const response = await fetch(`/api/admin/chiffre_affaire`, {
                 method: 'GET',
@@ -90,14 +90,14 @@ export default function Profil({onmode}) {
             })
             if (response.ok) {
                 const data = await response.json()
-                setchiffre(data.chiffre_affaire)
+                setChiffreAffaire(data.chiffre_affaire)
             }
         } catch (error) {
             console.log('erreur :', error)
         }
     }
 
-    async function stock_critique() {
+    async function getStockCritique() {
         try {
             const response = await fetch(`/api/admin/stock_critique`, {
                 method: 'GET',
@@ -105,14 +105,14 @@ export default function Profil({onmode}) {
             })
             if (response.ok) {
                 const data = await response.json()
-                setstock(data.stock_critique)
+                setStock(data.stock_critique)
             }
         } catch (error) {
             console.log('erreur :', error)
         }
     }
 
-    async function nb_listeproduct(page) {
+    async function getListeStockCritique(page) {
         try {
             const response = await fetch(`/api/admin/product_critique_liste?page=${page}`, {
                 method: 'GET',
@@ -120,14 +120,14 @@ export default function Profil({onmode}) {
             })
             if (response.ok) {
                 const data = await response.json()
-                setprodstock(data.liste_product_critique)
+                setProdStock(data.liste_product_critique)
             }
         } catch (error) {
             console.log('erreur :', error)
         }
     }
 
-    async function commande_cours() {
+    async function getCommandesEnCours() {
         try {
             const response = await fetch('/api/commande/commande_cours', {
                 method: 'GET',
@@ -135,7 +135,7 @@ export default function Profil({onmode}) {
             })
             if (response.ok) {
                 const data = await response.json()
-                setcours(data.commande_cours)
+                setCours(data.commande_cours)
                 
             }
         } catch (error) {
@@ -143,7 +143,7 @@ export default function Profil({onmode}) {
         }
     }
 
-    async function commande_passer() {
+    async function getCommandesPassees() {
         try {
             const response = await fetch('/api/commande/commande_passer', {
                 method: 'GET',
@@ -151,7 +151,7 @@ export default function Profil({onmode}) {
             })
             if (response.ok) {
                 const data = await response.json()
-                setpasser(data.commande_passer)
+                setPasser(data.commande_passer)
                 
             }
         } catch (error) {
@@ -159,75 +159,75 @@ export default function Profil({onmode}) {
         }
     }
 
-    function Handlechange(e) {       
-        setuser({...user, [e.target.name]: e.target.value})       
+    function handleChange(e) {       
+        setUser({...user, [e.target.name]: e.target.value})       
     }
 
-    function Handlesubmit(e) {
+    function handleSubmit(e) {
         e.preventDefault()
         if (profil.id) {
-            update_profil(profil.id)
-            recup_profil(profil.id)
+            updateProfil(profil.id)
+            recupProfil(profil.id)
         }
     }
 
     useEffect(() => {
-        if (profil?.id) recup_profil(profil.id)
+        if (profil?.id) recupProfil(profil.id)
     }, [profil?.id])
 
     useEffect(() => {
-        if (onmode === 'client') {
-            commande_cours()
-            commande_passer()
+        if (onMode === 'client') {
+            getCommandesEnCours()
+            getCommandesPassees()
         }
-    }, [onmode])
+    }, [onMode])
 
     useEffect(() => {
-        if (onmode === 'admin') {
-            nb_commande()
-            stock_critique()
-            chiffre_affaire()
+        if (onMode === 'admin') {
+            getNbCommande()
+            getStockCritique()
+            getChiffreAffaire()
         }
-    }, [onmode])
+    }, [onMode])
 
     useEffect(() => {
-        if (onmode === 'admin') nb_listeproduct(page)
-    }, [onmode, page])
+        if (onMode === 'admin') getListeStockCritique(page)
+    }, [onMode, page])
 
-    const commandefiltre = cours?.find(product => product.id_commande === idorder)
-    const commandefiltre2 = passer?.find(product => product.id_commande === idorder)
+    const commandefiltre = cours?.find(product => product.id_commande === idOrder)
+    const commandefiltre2 = passer?.find(product => product.id_commande === idOrder)
         
     return(
         <div>
             
-            {onmode === 'client' && (
+            {onMode === 'client' && (
                 <div className="component_profil">
                 <div className="component_client">
                     <h3 className="profil_title1">---- Mon compte</h3>
-                    <h3 className="profil_title2">{userprofil.pseudo ?? profil?.pseudo}</h3>
-                    <p className="profil_title3">{userprofil.email ?? profil?.email}</p>
-                    <button onClick={async () => { await Logout(); navigate('/') }}>
+                    <h3 className="profil_title2">{userProfil.pseudo ?? profil?.pseudo}</h3>
+                    <p className="profil_title3">{userProfil.email ?? profil?.email}</p>
+                    <button onClick={async () => { await logout(); navigate('/') }}>
                         Se déconnecter
                     </button>
                     <div className="client_profil">
-                        <button onClick={()=>{setmode('profil'), setouvert(null), setidorder(null)}}>profil</button>
-                        <button onClick={()=>{setmode('commande passé'), setouvert(null), setidorder(null)}}>commande passé</button>
-                        <button onClick={()=>{setmode('en cours'), setouvert(null), setidorder(null)}}>commande en cours</button>
+                        <button onClick={()=>{setMode('profil'), setOuvert(null), setIdOrder(null)}}>profil</button>
+                        <button onClick={()=>{setMode('commande passé'), setOuvert(null), setIdOrder(null)}}>commande passé</button>
+                        <button onClick={()=>{setMode('en cours'), setOuvert(null), setIdOrder(null)}}>commande en cours</button>
                         <div className="barre_profil"></div>
                         {mode === 'profil' && (
                             <div className="profil_client">
                                 
-                                <form onSubmit={Handlesubmit} className="formulaire_profil">
+                                <form onSubmit={handleSubmit} className="formulaire_profil">
                                     <span>nom</span>
-                                    <input onChange={Handlechange} value={user.nom ?? userprofil.nom ?? ''} name="nom" type="text"/>
+                                    <input onChange={handleChange} value={user.nom ?? userProfil.nom ?? ''} name="nom" type="text"/>
                                     <span>prénom</span>
-                                    <input onChange={Handlechange} value={user.prenom ?? userprofil.prenom ?? ''} name="prenom" type="text"/>
+                                    <input onChange={handleChange} value={user.prenom ?? userProfil.prenom ?? ''} name="prenom" type="text"/>
                                     <span>email</span>
-                                    <input onChange={Handlechange} value={user.email ?? userprofil.email ?? ''} name="email" type="text"/>
+                                    <input onChange={handleChange} value={user.email ?? userProfil.email ?? ''} name="email" type="text"/>
                                     <span>adresse</span>
-                                    <input onChange={Handlechange} value={user.adresse ?? userprofil.adresse ?? ''} name="adresse" type="text"/>
+                                    <input onChange={handleChange} value={user.adresse ?? userProfil.adresse ?? ''} name="adresse" type="text"/>
                                     <span>pseudo</span>
-                                    <input onChange={Handlechange} value={user.pseudo ?? userprofil.pseudo ?? ''} name="pseudo" type="text" />
+                                    <input onChange={handleChange} value={user.pseudo ?? userProfil.pseudo ?? ''} name="pseudo" type="text" />
                                     <button type="submit">Enregistrer les modifications</button>
                                 </form>
                             </div>
@@ -254,8 +254,8 @@ export default function Profil({onmode}) {
                                             <td>{commande.statut}</td>
                                             <td>
                                                 <button onClick={()=>{
-                                                    setouvert('ouvert'), 
-                                                    setidorder(commande.id_commande)}}
+                                                    setOuvert('ouvert'), 
+                                                    setIdOrder(commande.id_commande)}}
                                                     >Voir produits
                                                 </button>
                                             </td>
@@ -270,7 +270,7 @@ export default function Profil({onmode}) {
                                             <div key={index} className="commandefiltre_prod">
                                                 <div className="comfiltre1">
                                                     <div className="image_wrap">
-                                                        <img src={prod.image} className="image_commande"/>
+                                                        <img src={prod.image} alt={prod.name} className="image_commande"/>
                                                     </div>
                                                     <p className="commandefiltre_title">{prod.name}</p>                          
                                                 </div>
@@ -279,7 +279,7 @@ export default function Profil({onmode}) {
                                                 <p className="commandefiltre_price">{prod.price}e</p>
                                             </div>
                                         ))}
-                                        <button onClick={()=>{setidorder(null), setouvert(null)}} className="commandefiltre_btn">fermé</button>
+                                        <button onClick={()=>{setIdOrder(null), setOuvert(null)}} className="commandefiltre_btn">fermé</button>
                                     </div>
                                 )}
                                 
@@ -307,8 +307,8 @@ export default function Profil({onmode}) {
                                             <td>{commande.statut}</td>
                                             <td>
                                                 <button onClick={()=>{
-                                                    setouvert('ouvert'), 
-                                                    setidorder(commande.id_commande)}}
+                                                    setOuvert('ouvert'), 
+                                                    setIdOrder(commande.id_commande)}}
                                                     >Voir produits
                                                 </button>
                                             </td>
@@ -324,7 +324,7 @@ export default function Profil({onmode}) {
                                             <div key={index} className="commandefiltre_prod">
                                                 <div className="comfiltre1">
                                                     <div className="image_wrap">
-                                                        <img src={prod.image} className="image_commande"/>
+                                                        <img src={prod.image} alt={prod.name} className="image_commande"/>
                                                     </div>
                                                     <p className="commandefiltre_title">{prod.name}</p>                          
                                                 </div>
@@ -333,7 +333,7 @@ export default function Profil({onmode}) {
                                                 <p className="commandefiltre_price">{prod.price}e</p>
                                             </div>
                                         ))}
-                                        <button onClick={()=>{setidorder(null), setouvert(null)}} className="commandefiltre_btn">fermé</button>
+                                        <button onClick={()=>{setIdOrder(null), setOuvert(null)}} className="commandefiltre_btn">fermé</button>
                                     </div>
                                 )}
                                 
@@ -344,45 +344,45 @@ export default function Profil({onmode}) {
                 </div>
             )}
 
-            {onmode === 'admin' && (
+            {onMode === 'admin' && (
                 <div className="component_admin">
-                    <h1 className="profil_title_admin">{userprofil.pseudo ?? profil.pseudo}</h1>
-                    <h2 className="profil_title_admin2">{userprofil.email ?? profil.email}</h2>
-                    <button onClick={async () => { await Logout(); navigate('/') }}>
+                    <h1 className="profil_title_admin">{userProfil.pseudo ?? profil.pseudo}</h1>
+                    <h2 className="profil_title_admin2">{userProfil.email ?? profil.email}</h2>
+                    <button onClick={async () => { await logout(); navigate('/') }}>
                         Se déconnecter
                     </button>
                     <div className="btn_profil_selection">
-                        <button onClick={()=>setmodeadmin('profil_admin')} style={{
-                            color : modeadmin === 'profil_admin' ? 'white' : 'grey'
+                        <button onClick={()=>setModeAdmin('profil_admin')} style={{
+                            color : modeAdmin === 'profil_admin' ? 'white' : 'grey'
                         }}>Profil</button>
-                        <button onClick={()=>setmodeadmin('statistique')} style={{
-                            color : modeadmin === 'statistique' ? 'white' : 'grey'
+                        <button onClick={()=>setModeAdmin('statistique')} style={{
+                            color : modeAdmin === 'statistique' ? 'white' : 'grey'
                         }}>Statistique</button>                   
                     </div>
 
-                    {modeadmin === 'profil_admin' && (
+                    {modeAdmin === 'profil_admin' && (
                         
-                        <form onSubmit={Handlesubmit} className="formulaire_profil_admin">
+                        <form onSubmit={handleSubmit} className="formulaire_profil_admin">
                             <br /><br />
                             <span>nom</span>
-                            <input onChange={Handlechange} value={user.nom ?? userprofil.nom ?? ''} name="nom" type="text"/>
+                            <input onChange={handleChange} value={user.nom ?? userProfil.nom ?? ''} name="nom" type="text"/>
                             <span>prénom</span>
-                            <input onChange={Handlechange} value={user.prenom ?? userprofil.prenom ?? ''} name="prenom" type="text"/>
+                            <input onChange={handleChange} value={user.prenom ?? userProfil.prenom ?? ''} name="prenom" type="text"/>
                             <span>email</span>
-                            <input onChange={Handlechange} value={user.email ?? userprofil.email ?? ''} name="email" type="text"/>
+                            <input onChange={handleChange} value={user.email ?? userProfil.email ?? ''} name="email" type="text"/>
                             <span>pseudo</span>
-                            <input onChange={Handlechange} value={user.pseudo ?? userprofil.pseudo ?? ''} name="pseudo" type="text" />
+                            <input onChange={handleChange} value={user.pseudo ?? userProfil.pseudo ?? ''} name="pseudo" type="text" />
                             <button type="submit">Enregistrer les modifications</button>
                         </form>
                     )} 
 
-                    {modeadmin === 'statistique' && (
+                    {modeAdmin === 'statistique' && (
                         <div>
                             <div className="stat1">
                                 
                                 <div className="bull_stat">
                                     <div>
-                                        <h1>{nbcommande}</h1>
+                                        <h1>{nbCommande}</h1>
                                         <p>commande passé</p>
                                     </div>
                                     <div>
@@ -390,7 +390,7 @@ export default function Profil({onmode}) {
                                         <p>stock produit inférieur à 5</p>
                                     </div>
                                     <div>
-                                        <h1>{chiffre}</h1>
+                                        <h1>{chiffreAffaire}</h1>
                                         <p>chiffre d'affaire</p>
                                     </div>
                                 </div>
@@ -406,12 +406,12 @@ export default function Profil({onmode}) {
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {prodstock?.map((prod)=> (
+                                        {prodStock?.map((prod)=> (
                                             <tr key={prod.id_product} className="stat2_body">
                                                 <td>
                                                    <div className="product_table">
                                                         <div className="image_wrap">
-                                                            <img src={prod.image} className="stat2_image"/>
+                                                            <img src={prod.image} alt={prod.name} className="stat2_image"/>
                                                         </div>
                                                         <h3>{prod.name}</h3>
                                                    </div>
@@ -425,13 +425,13 @@ export default function Profil({onmode}) {
                                         <tr>
                                             <td>
                                                 <div className="pagination_stock">
-                                                    <button disabled={page <= 1} onClick={() => setuseparam({ page: page - 1 })} className="btn_stats">
+                                                    <button disabled={page <= 1} onClick={() => setSearchParams({ page: page - 1 })} className="btn_stats">
                                                         <VscChevronLeftCompact color="white" size={20}/>
                                                     </button>
                                                     <div className="stat_page">
                                                         <p>page : {page} sur {stock}</p>
                                                     </div>
-                                                    <button disabled={page >= stock} onClick={() => setuseparam({ page: page + 1 })} className="btn_stats">
+                                                    <button disabled={page >= stock} onClick={() => setSearchParams({ page: page + 1 })} className="btn_stats">
                                                         <VscChevronRightCompact color="white" size={20}/>
                                                     </button>
                                                 </div>

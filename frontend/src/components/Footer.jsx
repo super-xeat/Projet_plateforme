@@ -1,16 +1,16 @@
 
 import { useEffect } from 'react'
-import { useAuth } from '../context/authcontexte'
+import { useAuth } from '../context/AuthContext'
 import { Link } from 'react-router-dom'
-import './footer.css'
+import './Footer.css'
 
 
 export default function Footer() {
 
-    const {Get_categorie, listeCategorie} = useAuth()
+    const {getCategorie, listeCategorie} = useAuth()
 
     useEffect(()=> {
-        Get_categorie()
+        getCategorie()
     }, []) 
 
     return(

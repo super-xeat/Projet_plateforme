@@ -1,8 +1,8 @@
 import './Accueil.css'
-import { useAuth } from '../context/authcontexte'
+import { useAuth } from '../context/AuthContext'
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import Footer from '../components/footer'
+import Footer from '../components/Footer'
 import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import { FaLongArrowAltRight } from "react-icons/fa";
@@ -10,16 +10,16 @@ import { FaLongArrowAltRight } from "react-icons/fa";
 
 export default function Accueil() {
 
-    const {Get_categorie, listeCategorie, listeformulaire, setlisteformulaire} = useAuth()
+    const {getCategorie, listeCategorie, listeFormulaire, setListeFormulaire} = useAuth()
 
-    const [marque, setmarque] = useState('')
-    const [model, setmodel] = useState('')
-    const [vehicule, setvehicule] = useState('')
-    const [annees, setannees] = useState('')
+    const [marque, setMarque] = useState('')
+    const [model, setModel] = useState('')
+    const [vehicule, setVehicule] = useState('')
+    const [annees, setAnnees] = useState('')
 
     const navigate = useNavigate()
 
-    async function Formulaire(params) {
+    async function rechercheVehicule(params) {
         try {
             const response = await fetch(`/api/product/recherche_product${params}`, {
                 method: 'GET',
@@ -29,60 +29,60 @@ export default function Accueil() {
             if (response.ok) {
                 const data = await response.json()
                 console.log('data :', data)
-                setlisteformulaire(data.result)
+                setListeFormulaire(data.result)
             }
         } catch (error) {
             console.log('error :', error)
         }
     }
 
-    async function handleformulaire(e) {
+    async function handleFormulaire(e) {
         e.preventDefault()
         let params = ''
         if (marque) {
             if (params === '') {
                 params += `?marque=${marque}`
-                setmarque('')
+                setMarque('')
             } else {
                 params += `&marque=${marque}`
-                setmarque('')
+                setMarque('')
             }
         } 
         if (model) {
             if (params === '') {
                 params += `?model=${encodeURIComponent(marque)}`
-                setmodel('')
+                setModel('')
             } else {
                 params += `&model=${encodeURIComponent(marque)}`
-                setmodel('')
+                setModel('')
             }
         }
         if (vehicule) {
             if (params === '') {
                 params += `?vehicule=${encodeURIComponent(vehicule)}`
-                setvehicule('')
+                setVehicule('')
             } else {
                 params += `&vehicule=${encodeURIComponent(vehicule)}`
-                setvehicule('')
+                setVehicule('')
             }
         }
         if (annees) {
             if (params === '') {
                 params += `?annees=${annees}`
-                setannees('')
+                setAnnees('')
             } else {
                 params += `&annees=${annees}`
-                setannees('')
+                setAnnees('')
             }
         }
 
-        await Formulaire(params)
+        await rechercheVehicule(params)
         params = ''
         navigate('/catalogue')
     }
 
     useEffect(()=> {
-        Get_categorie()
+        getCategorie()
     }, [])
 
     return(
@@ -111,21 +111,21 @@ export default function Accueil() {
             </div>
             <div className="accueil2">
                 
-                <form onSubmit={handleformulaire} className='formulaire_accueil'>
+                <form onSubmit={handleFormulaire} className='formulaire_accueil'>
                     <div className="titre-form">
                         Trouver par véhicule
                     </div>
                     <label htmlFor="">marque</label> 
-                    <input placeholder='entrez la marque' onChange={(e)=>setmarque(e.target.value)} value={marque}/>
+                    <input placeholder='entrez la marque' onChange={(e)=>setMarque(e.target.value)} value={marque}/>
                     
                     <label htmlFor="">model</label>
-                    <input placeholder='entrez le model' onChange={(e)=>setmodel(e.target.value)} value={model}/>
+                    <input placeholder='entrez le model' onChange={(e)=>setModel(e.target.value)} value={model}/>
 
                     <label htmlFor="">années</label>
-                    <input placeholder='entrez une année' onChange={(e)=>setannees(e.target.value)} value={annees}/>
+                    <input placeholder='entrez une année' onChange={(e)=>setAnnees(e.target.value)} value={annees}/>
                     
                     <label htmlFor="">motorisation</label>
-                    <input placeholder='entrez une motorisation' onChange={(e)=>setvehicule(e.target.value)} value={vehicule}/>
+                    <input placeholder='entrez une motorisation' onChange={(e)=>setVehicule(e.target.value)} value={vehicule}/>
                         
 
                     <button type='submit'>Trouver les pièces compatibles</button>

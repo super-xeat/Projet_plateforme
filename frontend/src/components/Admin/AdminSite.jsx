@@ -1,27 +1,27 @@
 
 import { useState, useEffect } from "react"
-import { useAuth } from "../../context/authcontexte"
+import { useAuth } from "../../context/AuthContext"
 import { FaTrashAlt } from "react-icons/fa";
 import { useSearchParams } from "react-router-dom";
 import { VscChevronRightCompact } from "react-icons/vsc";
 import { VscChevronLeftCompact } from "react-icons/vsc";
-import './Admin_site.css'
+import './AdminSite.css'
 
 
-export default function Admin_site() {
+export default function AdminSite() {
 
-    const [products, setproducts] = useState([])
-    const [mode, setmode] = useState('product')
-    const [categorie, setcategorie] = useState('')
-    const [listeuser, setlisteuser] = useState([])
+    const [products, setProducts] = useState([])
+    const [mode, setMode] = useState('product')
+    const [categorie, setCategorie] = useState('')
+    const [listeUser, setListeUser] = useState([])
 
-    const {Get_categorie, listeCategorie} = useAuth()
+    const {getCategorie, listeCategorie} = useAuth()
 
-    const [page, setpage] = useState(1)
-    const [queryparams, setqueryparams] = useSearchParams()
+    const [page, setPage] = useState(1)
+    const [queryParams, setQueryParams] = useSearchParams()
     
 
-    async function Produits(categorie, page) {
+    async function getProduits(categorie, page) {
 
         try {
             const response = await fetch(`/api/admin/obtenir_prod?id_categorie=${categorie}&page=${page}`, {
@@ -31,7 +31,7 @@ export default function Admin_site() {
 
             if (response.ok) {
                 const data = await response.json()
-                setproducts(data.products)
+                setProducts(data.products)
             }
 
         } catch (error) {
@@ -39,7 +39,7 @@ export default function Admin_site() {
         }
     }
 
-    async function Delete_product(product_id) {
+    async function deleteProduct(product_id) {
         try {
             const response = await fetch(`/api/admin/supprimer_produit/${product_id}`, {
                 method: 'DELETE',
@@ -48,14 +48,14 @@ export default function Admin_site() {
 
             if (response.ok) {
                 alert('produit supprimé')
-                Produits(page)
+                getProduits(page)
             }
         } catch (error) {
             console.log('error :', error)
         }
     }
     
-    async function Obtenir_user() {
+    async function obtenirUser() {
         try {
             const response = await fetch('/api/user/obtenir_users', {
                 method: 'GET',
@@ -64,7 +64,7 @@ export default function Admin_site() {
 
             if (response.ok) {
                 const data = await response.json()
-                setlisteuser(data.users)
+                setListeUser(data.users)
             }
 
         } catch (error) {
@@ -74,14 +74,14 @@ export default function Admin_site() {
 
 
     useEffect(()=> {
-        const params_query = queryparams.get('page')
-        if (!params_query) {
-            setqueryparams({page: 1})
+        const paramsQuery = queryParams.get('page')
+        if (!paramsQuery) {
+            setQueryParams({page: 1})
         }
 
-        Produits(categorie, page)
-        Get_categorie()
-        Obtenir_user()
+        getProduits(categorie, page)
+        getCategorie()
+        obtenirUser()
     }, [categorie, page])
 
     
@@ -92,11 +92,11 @@ export default function Admin_site() {
     return(
         <div className="product_admin_site">
                 <div className="btn_admin">
-                    <button onClick={()=>setmode('product')} style={{
+                    <button onClick={()=>setMode('product')} style={{
                             color: mode === 'product' ? 'white' : 'grey'
                         }}>Produits</button>
 
-                    <button onClick={()=>setmode('user')} style={{
+                    <button onClick={()=>setMode('user')} style={{
                             color: mode === 'user' ? 'white' : 'grey'
                         }}>User</button>
                 </div>
@@ -104,7 +104,7 @@ export default function Admin_site() {
                     <div>
                         <div className="cate_container">
                             <h1>Liste de vos produits</h1>
-                            <select onChange={(e)=>{setcategorie(e.target.value)}} value={categorie}>
+                            <select onChange={(e)=>{setCategorie(e.target.value)}} value={categorie}>
                                 <option value="">Tous les produits</option>
                                 {listeCategorie?.map(cate => (
                                     <option value={cate.id_categorie} key={cate.id_categorie}>{cate.name}</option>
@@ -133,7 +133,7 @@ export default function Admin_site() {
                                             <td>
                                                 <div className="ligne1">
                                                     <div className="ligne1_image">
-                                                        <img src={product.image} className="admin_image"/>
+                                                        <img src={product.image} alt={product.name} className="admin_image"/>
                                                     </div>
                                                     <h3>{product.name}</h3>
                                                 </div> 
@@ -144,7 +144,7 @@ export default function Admin_site() {
                                             <td>{product?.stock}</td>                                                                                          
                                             <td>
                                                 <div className="trash">
-                                                    <button onClick={()=>Delete_product(Number(product.id_product))}>
+                                                    <button onClick={()=>deleteProduct(Number(product.id_product))}>
                                                         <FaTrashAlt size={20}/>
                                                     </button>
                                                 </div>
@@ -158,13 +158,13 @@ export default function Admin_site() {
                                         <td colSpan={5}>
                                             <div className="pagination">
                                                 <button onClick={()=>
-                                                    setpage(page - 1)                           
+                                                    setPage(page - 1)                           
                                                     }>
                                                     <VscChevronLeftCompact size={20}/>
                                                 </button>
                                                 <h2>page {page} </h2>
                                                 <button onClick={()=>
-                                                    setpage(page + 1)                                  
+                                                    setPage(page + 1)                                  
                                                     }>
                                                     <VscChevronRightCompact size={20}/>
                                                 </button>
@@ -199,7 +199,7 @@ export default function Admin_site() {
                                 </tr>
                             </thead>
                             <tbody>
-                                {listeuser.map((user)=> (
+                                {listeUser.map((user)=> (
                                     <tr className="user_tableau" key={user.id_user}>
                                         <td>{user.pseudo}</td>
                                         <td>{user.nom}</td>

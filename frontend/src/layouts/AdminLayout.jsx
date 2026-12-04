@@ -1,6 +1,6 @@
 
-import Admin from "../page/Admin";
-import { useAuth } from "./authcontexte";
+import Admin from "../pages/Admin";
+import { useAuth } from "../context/AuthContext";
 
 
 export default function AdminLayout() {

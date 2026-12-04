@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import './register.css'
+import './Register.css'
 
 export default function Register() {
 
@@ -26,7 +26,7 @@ export default function Register() {
         return ''
     }
 
-    async function Inscription() {
+    async function inscription() {
 
         try {
             const response = await fetch(`/api/user/register`, {
@@ -51,7 +51,7 @@ export default function Register() {
         }
     }
 
-    const handlesubmit = (e) => {
+    const handleSubmit = (e) => {
         e.preventDefault()
 
         const erreur = verifierEmail(user.email)
@@ -60,12 +60,12 @@ export default function Register() {
             return
         }
 
-        Inscription({...user, email: user.email.trim()})
+        inscription({...user, email: user.email.trim()})
     }
     return (
         <div className="register">
             <div className="register1">
-                <form onSubmit={handlesubmit} className="form_register" noValidate>
+                <form onSubmit={handleSubmit} className="form_register" noValidate>
                 
                     <div className="nom_prenom">
                         <input onChange={handleUser} value={user.nom} type="text" name="nom" placeholder="nom"/>

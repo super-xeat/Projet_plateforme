@@ -10,23 +10,23 @@ export const useAuth = () => {
 }
 
 
-export default function Authprovider({children}) {
+export default function AuthProvider({children}) {
 
-    const [profil, setprofil] = useState(null)
+    const [profil, setProfil] = useState(null)
 
-    const [listeCategorie, setlisteCategorie] = useState([])
-    const [listemarque, setlistemarque] = useState([])
-    const [listemodel, setlistemodel] = useState([])
-    const [listeannees, setlisteannees] = useState([])
-    const [listeVehicule, setlisteVehicule] = useState([])
+    const [listeCategorie, setListeCategorie] = useState([])
+    const [listeMarque, setListeMarque] = useState([])
+    const [listeModel, setListeModel] = useState([])
+    const [listeAnnees, setListeAnnees] = useState([])
+    const [listeVehicule, setListeVehicule] = useState([])
 
-    const [listeformulaire, setlisteformulaire] = useState([])
-    const [loading, setloading] = useState(true)
+    const [listeFormulaire, setListeFormulaire] = useState([])
+    const [loading, setLoading] = useState(true)
 
     const navigate = useNavigate()
 
     async function refresh() {
-        setloading(true)
+        setLoading(true)
         try {
             const response = await fetch('/api/me', {
                 credentials:'include'
@@ -34,14 +34,14 @@ export default function Authprovider({children}) {
             if (response.ok) {
                 const data = await response.json()
 
-                setprofil(data.user)
+                setProfil(data.user)
                 console.log('vous etes reconnecté', data.user)
                 console.log('profil :', profil)
             }
         } catch (error) {
             console.log('erreur :', error)
         } finally {
-            setloading(false)
+            setLoading(false)
         }
     }
 
@@ -64,8 +64,8 @@ export default function Authprovider({children}) {
 
             if (response.ok) {
                 const data = await response.json()
-                setprofil(data)
-                setloading(false)
+                setProfil(data)
+                setLoading(false)
                 
                 
                 if (data.role === 'admin') {
@@ -79,89 +79,89 @@ export default function Authprovider({children}) {
         } catch (error) {
             console.log('erreur :', error)
         } finally {
-            setloading(false)
+            setLoading(false)
         }
     }
 
-    async function Logout() {
+    async function logout() {
         await fetch('/api/user/logout', {
             method: 'POST',
             credentials: 'include'
         })
-        setprofil(null)
+        setProfil(null)
     }
 
-    async function Get_categorie() {
+    async function getCategorie() {
         try {
             const response = await fetch('/api/product/obtenir_categorie', {
                 method: 'GET',
             })
             if (response.ok) {
                 const data = await response.json()
-                setlisteCategorie(data.listeCategorie)
+                setListeCategorie(data.listeCategorie)
             }
         } catch (error) {
             console.log('erreur get_categorie :', error)
         }
     }
 
-    async function Get_marque() {
+    async function getMarque() {
         try {
             const response = await fetch('/api/product/obtenir_marque', {
                 method: 'GET',
             })
             if (response.ok) {
                 const data = await response.json()
-                setlistemarque(data.listeMarque)
+                setListeMarque(data.listeMarque)
             }
         } catch (error) {
             console.log('erreur get_marque :', error)
         }
     }
 
-    async function Get_model() {
+    async function getModel() {
         try {
             const response = await fetch('/api/product/obtenir_model', {
                 method: 'GET',
             })
             if (response.ok) {
                 const data = await response.json()
-                setlistemodel(data.listeModel)
+                setListeModel(data.listeModel)
             }
         } catch (error) {
             console.log('erreur get_marque :', error)
         }
     }
 
-    async function Get_annees() {
+    async function getAnnees() {
         try {
             const response = await fetch('/api/product/obtenir_annees', {
                 method: 'GET',
             })
             if (response.ok) {
                 const data = await response.json()
-                setlisteannees(data.listeAnnees)
+                setListeAnnees(data.listeAnnees)
             }
         } catch (error) {
             console.log('erreur get_marque :', error)
         }
     }
 
-    async function Get_vehicule() {
+    async function getVehicule() {
         try {
             const response = await fetch('/api/product/obtenir_vehicule', {
                 method: 'GET',
             })
             if (response.ok) {
                 const data = await response.json()
-                setlisteVehicule(data.listeVehicule)
+                setListeVehicule(data.listeVehicule)
             }
         } catch (error) {
             console.log('erreur get_marque :', error)
         }
     }
 
-    async function Ajouter_Panier(id_product, quantity, id_user) {
+    async function ajouterPanier(id_product, quantity, id_user) {
         try {
             const response = await fetch('/api/panier/panier_creation_update', {
                 method: 'POST',
@@ -184,23 +184,23 @@ export default function Authprovider({children}) {
     return(
         <authContext.Provider value={{
             Login, 
-            Logout,
+            logout,
             profil, 
-            Get_categorie,
+            getCategorie,
             listeCategorie,
-            Get_marque,
-            listemarque,
-            Get_model,
-            listemodel,
-            Get_annees,
-            listeannees,
-            Get_vehicule,
+            getMarque,
+            listeMarque,
+            getModel,
+            listeModel,
+            getAnnees,
+            listeAnnees,
+            getVehicule,
             listeVehicule,
             loading,
-            setloading,
-            Ajouter_Panier,
-            listeformulaire,
-            setlisteformulaire
+            setLoading,
+            ajouterPanier,
+            listeFormulaire,
+            setListeFormulaire
             }}>
 
             {children}

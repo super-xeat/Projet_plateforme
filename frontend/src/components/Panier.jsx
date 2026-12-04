@@ -1,21 +1,21 @@
 
 import { useState, useEffect } from "react"
-import { useAuth } from "../context/authcontexte"
+import { useAuth } from "../context/AuthContext"
 import { useNavigate } from "react-router-dom"
 import { FaTrashAlt } from "react-icons/fa";
 import { Link } from "react-router-dom"
-import './panier.css'
+import './Panier.css'
  
 
 export default function Panier() {
 
     const {profil, loading} = useAuth()
-    const [panier, setpanier] = useState([])
+    const [panier, setPanier] = useState([])
     
     const navigate = useNavigate()
 
     console.log('profil ', profil)
-    async function Recup_panier(userId) {
+    async function recupPanier(userId) {
         try {
             const response = await fetch(`/api/panier/obtenir_panier/${userId}`, {
                 method: 'GET',
@@ -28,7 +28,7 @@ export default function Panier() {
                 if (data.panier.length === 0) {
                     navigate('/panier_vide')
                 } else {
-                    setpanier(data.panier)        
+                    setPanier(data.panier)        
                     console.log('panier :', panier)     
                 }              
             }
@@ -38,7 +38,7 @@ export default function Panier() {
         }
     }
 
-    const Create_commande = async() => {
+    const createCommande = async() => {
         try {
             const response = await fetch('/api/commande/create_commande', {
                 method: 'POST',
@@ -53,7 +53,7 @@ export default function Panier() {
         }
     }
 
-    async function delete_product(id_product, id_panier) {
+    async function deleteProduct(id_product, id_panier) {
         try {
             const response = await fetch(`/api/panier/delete_product/${id_product}/${id_panier}`, {
                 method: 'DELETE',
@@ -68,7 +68,7 @@ export default function Panier() {
         }
     }
 
-    async function delete_all(id_panier) {
+    async function deleteAll(id_panier) {
         try {
             const response = await fetch(`/api/panier/delete_all/${id_panier}`, {
                 method: 'DELETE',
@@ -82,7 +82,7 @@ export default function Panier() {
         }
     }
 
-    async function update_quantity(quantity, id_product, id_panier) {
+    async function updateQuantity(quantity, id_product, id_panier) {
         try {
             const response = await fetch(`/api/panier/update_quantity/${id_product}/${id_panier}`, { 
                 method: 'PATCH',
@@ -103,16 +103,16 @@ export default function Panier() {
     function decremente(id, quantityPanier) {       
         const nouvelle = quantityPanier - 1
         if (nouvelle <= 0) {
-            delete_product(id)           
+            deleteProduct(id)           
         } else {
-            setpanier(panier.map(p => p.id_product === id ? {...p, quantity: nouvelle} : p))
-            update_quantity(nouvelle, id, panier[0].id_panier)
+            setPanier(panier.map(p => p.id_product === id ? {...p, quantity: nouvelle} : p))
+            updateQuantity(nouvelle, id, panier[0].id_panier)
         }
     }
 
-    function Incremente(id, quantityPanier) {
-        setpanier(panier.map(produit => id === produit.id_product ? ({...produit, quantity: quantityPanier + 1}) : produit) )
-        update_quantity(quantityPanier, id, panier[0].id_panier)
+    function incremente(id, quantityPanier) {
+        setPanier(panier.map(produit => id === produit.id_product ? ({...produit, quantity: quantityPanier + 1}) : produit) )
+        updateQuantity(quantityPanier, id, panier[0].id_panier)
     }
     
 
@@ -126,7 +126,7 @@ export default function Panier() {
         } else {
             const userId = profil.id
             
-            Recup_panier(userId)
+            recupPanier(userId)
         } 
     }, [profil, loading])
 
@@ -143,7 +143,7 @@ export default function Panier() {
                         <h1 className="titre">Mon Panier</h1>
                         <h2 className="nb_article"> {panier.length} articles</h2>
                     </div>
-                    <button className="btn_delete_all" onClick={()=>delete_all(panier[0].id_panier)}>
+                    <button className="btn_delete_all" onClick={()=>deleteAll(panier[0].id_panier)}>
                         <p style={{paddingRight: '0.5rem', fontWeight: '600'}}>vider le panier</p>
                         <FaTrashAlt size={20}/>
                     </button>
@@ -155,16 +155,16 @@ export default function Panier() {
                         {panier.map(item => (
                             <div key={item.id_product} className="panier_card">
                                 <div className="card_panier">
-                                    <img src={item.image} className="panier_image"/>
+                                    <img src={item.image} alt={item.name} className="panier_image"/>
                                     <div className="panier_card2">
                                         <Link to={`/product_card/${item.id_product}`} className="lien_product">{item.name}</Link>
                                         <div className="btn_button">
                                             <div className="panier_button">
                                                 <button className="btn1" onClick={()=>decremente(item.id_product, item.quantity)}>-</button>
                                                 <p className="stock">{item.quantity}</p>
-                                                <button className="btn2" onClick={()=>Incremente(item.id_product, item.quantity)}>+</button>
+                                                <button className="btn2" onClick={()=>incremente(item.id_product, item.quantity)}>+</button>
                                             </div>
-                                            <button className="trash_btn" onClick={()=>delete_product(item.id_product, item.id_panier)}>
+                                            <button className="trash_btn" onClick={()=>deleteProduct(item.id_product, item.id_panier)}>
                                                 <FaTrashAlt size={20}/>
                                             </button>
                                         </div>
@@ -195,7 +195,7 @@ export default function Panier() {
                                 <p>{result.toFixed(2)}</p>
                             </div>
                             <div className="btn-commande">
-                                <button onClick={()=>Create_commande()}>Passez commande</button>
+                                <button onClick={()=>createCommande()}>Passez commande</button>
                             </div>
                         </div>
                     </div>

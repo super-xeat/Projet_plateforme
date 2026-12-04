@@ -1,31 +1,31 @@
 
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { useAuth } from "../context/authcontexte";
+import { useAuth } from "../context/AuthContext";
 import { Link } from "react-router-dom";
-import './product_card.css'
+import './ProductCard.css'
 
 
 export default function ProductCard() {
 
-    const [product, setproduct] = useState([])
-    const [mode, setmode] = useState('description')
-    const [chiffre, setchiffre] = useState(0)
+    const [product, setProduct] = useState([])
+    const [mode, setMode] = useState('description')
+    const [quantite, setQuantite] = useState(0)
 
-    const {profil, Ajouter_Panier} = useAuth()
+    const {profil, ajouterPanier} = useAuth()
     const {id_product} = useParams()
     const navigate = useNavigate()
 
 
-    function Handle_ajouter() {
+    function handleAjouter() {
         if (!profil) {
             navigate('/login')
             return
         }
-        Ajouter_Panier(id_product, chiffre, profil.id)
+        ajouterPanier(id_product, quantite, profil.id)
     }
 
-    async function ProductCard_detail(id_product) {
+    async function getProductDetail(id_product) {
         try {
             const response = await fetch(`/api/product/obtenir_product_card/${id_product}`, {
                 method: 'GET'
@@ -33,7 +33,7 @@ export default function ProductCard() {
 
             if (response.ok) {
                 const data = await response.json()
-                setproduct(data.listeproductcard[0])
+                setProduct(data.listeproductcard[0])
             }
         } catch (error) {
             console.log('erreur :', error)
@@ -41,7 +41,7 @@ export default function ProductCard() {
     }
 
     useEffect(()=> {
-        ProductCard_detail(id_product)
+        getProductDetail(id_product)
     }, [id_product])
 
     return(
@@ -53,7 +53,7 @@ export default function ProductCard() {
             <div>                 
                 {product && (
                     <div className="product">
-                        <img src={product.image} className="image_product"/>
+                        <img src={product.image} alt={product.name} className="image_product"/>
                         <div className="container_product"> 
                             <h2 className="name">{product.name}</h2>
                             <h1 className="price">{product.price} euro</h1>
@@ -63,12 +63,12 @@ export default function ProductCard() {
                                 
                                 <div className="container_product2">
                                     <div className="stock_selector">
-                                        <button onClick={()=>setchiffre(chiffre - 1)} disabled={chiffre <= 0}>-</button>
-                                        <span>{chiffre}</span>
-                                        <button onClick={()=>setchiffre(chiffre + 1)} disabled={chiffre >= Number(product.stock)}>+</button>
+                                        <button aria-label="Diminuer la quantité" onClick={()=>setQuantite(quantite - 1)} disabled={quantite <= 0}>-</button>
+                                        <span>{quantite}</span>
+                                        <button aria-label="Augmenter la quantité" onClick={()=>setQuantite(quantite + 1)} disabled={quantite >= Number(product.stock)}>+</button>
                                     </div>
 
-                                    <button className="btn_panier" onClick={Handle_ajouter} disabled={profil && chiffre <= 0}>Ajouter au panier</button>
+                                    <button className="btn_panier" onClick={handleAjouter} disabled={profil && quantite <= 0}>Ajouter au panier</button>
                                 </div>               
                             </div>
                             
@@ -83,21 +83,21 @@ export default function ProductCard() {
 
             <div className="button_mode">
                 {mode === 'description' ? (
-                    <button onClick={()=>setmode('description')} style={{
+                    <button onClick={()=>setMode('description')} style={{
                         color: 'white'
                     }}>Description</button>
                 ) : (
-                    <button onClick={()=>setmode('description')}>Description</button>
+                    <button onClick={()=>setMode('description')}>Description</button>
                 )}
 
                 {mode === 'info' ? (
-                    <button onClick={()=>setmode('info')} style={{
+                    <button onClick={()=>setMode('info')} style={{
                         color: 'white'
                     }}>Info</button>
                 ) : (
-                    <button onClick={()=>setmode('info')}>Info</button>
+                    <button onClick={()=>setMode('info')}>Info</button>
                 )}
-                <button onClick={()=>setmode('livraison')}>Livraison</button>           
+                <button onClick={()=>setMode('livraison')}>Livraison</button>           
             </div>
 
             <br />

@@ -1,7 +1,7 @@
 
 import { Link } from "react-router-dom"
 
-export default function Panier_vide() {
+export default function PanierVide() {
 
     return(
         <div>

@@ -1,7 +1,7 @@
-import './navbar.css'
-import Recherche from './recherche'
+import './Navbar.css'
+import Recherche from './Recherche'
 import { Link } from 'react-router-dom'
-import { useAuth } from '../context/authcontexte'
+import { useAuth } from '../context/AuthContext'
 import { FaShoppingCart } from "react-icons/fa";
 import { LuCircleUserRound } from "react-icons/lu";
 import { AiOutlineMenu } from "react-icons/ai";
@@ -10,13 +10,13 @@ import { useState } from 'react';
 export default function Navbar() {
 
     const {profil} = useAuth()
-    const [menuOuvert, setmenuOuvert] = useState(false)
+    const [menuOuvert, setMenuOuvert] = useState(false)
 
     return (
         <div>
             <div className="navbar">
                 
-                <button onClick={()=>setmenuOuvert(!menuOuvert)} className='menu_hamburger'>
+                <button onClick={()=>setMenuOuvert(!menuOuvert)} className='menu_hamburger'>
                     <AiOutlineMenu size={20}/>
                 </button>
 

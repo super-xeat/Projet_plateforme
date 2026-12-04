@@ -5,6 +5,15 @@
     margin: 0;
 }
 
+/* Taille de texte fluide : toutes les tailles en rem du site en dépendent.
+   - jusqu'à ~1200px de large (mobile, tablette, petit portable) : 16px, inchangé
+   - puis grandit doucement avec la largeur de l'écran : ~17px en 1440px, ~18px en 1920px
+   - plafonnée à 19px sur les très grands écrans
+   En rem (et non en px), elle respecte la taille de police choisie dans le navigateur (accessibilité). */
+html {
+    font-size: clamp(1rem, 0.792rem + 0.278vw, 1.1875rem);
+}
+
 body {
     font-family: 'Rajdhani', 'Arial Narrow', sans-serif;
 }

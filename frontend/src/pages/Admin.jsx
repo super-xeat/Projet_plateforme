@@ -1,10 +1,10 @@
 import { useState } from "react"
-import { useAuth } from "../context/authcontexte"
-import AdminCreation from "../components/Admin/Admin_Creation"
-import Admin_commande from "../components/Admin/Admin_commande"
-import Profil from "./profil"
+import { useAuth } from "../context/AuthContext"
+import AdminCreation from "../components/Admin/AdminCreation"
+import AdminCommande from "../components/Admin/AdminCommande"
+import Profil from "./Profil"
 import { Link } from "react-router-dom"
-import Admin_site from "../components/Admin/Admin_site"
+import AdminSite from "../components/Admin/AdminSite"
 import './Admin.css'
 import { LuLayoutDashboard } from "react-icons/lu";
 import { GoListOrdered } from "react-icons/go";
@@ -15,7 +15,7 @@ import { AiOutlineMenu } from "react-icons/ai";
 export default function Admin() {
 
     const {profil} = useAuth()
-    const [Actifpage, setActifpage] = useState('profil')
+    const [actifPage, setActifPage] = useState('profil')
     const [menuOpen, setMenuOpen] = useState(false);
 
     return (
@@ -28,19 +28,19 @@ export default function Admin() {
                     <hr />
                     
                     <div className="container">
-                        <button onClick={()=>{setActifpage('profil'); setMenuOpen(false);}}>
+                        <button onClick={()=>{setActifPage('profil'); setMenuOpen(false);}}>
                             <LuLayoutDashboard size={25} className="btn_admin1"/>
                             Profil & tableau de bord
                         </button>
-                        <button onClick={()=>{setActifpage('commande'); setMenuOpen(false);}}>
+                        <button onClick={()=>{setActifPage('commande'); setMenuOpen(false);}}>
                             <GoListOrdered size={25} className="btn_admin1"/>
                             Gestion des Commande
                         </button>
-                        <button onClick={()=>{setActifpage('creation'); setMenuOpen(false);}}>
+                        <button onClick={()=>{setActifPage('creation'); setMenuOpen(false);}}>
                             <IoIosCreate size={25} className="btn_admin1"/>
                             gestion création
                         </button>
-                        <button onClick={()=>{setActifpage('site'); setMenuOpen(false);}}>
+                        <button onClick={()=>{setActifPage('site'); setMenuOpen(false);}}>
                             <RiComputerLine size={25} className="btn_admin1"/>
                             gestion du site
                         </button>
@@ -57,26 +57,26 @@ export default function Admin() {
                     className="menu-burger" 
                     onClick={() => setMenuOpen(!menuOpen)} 
                 />
-                <h3>Admin/ {Actifpage}</h3>
+                <h3>Admin/ {actifPage}</h3>
             </div>
 
-            {Actifpage === 'profil' && (
-                <Profil onmode={'admin'}/>
+            {actifPage === 'profil' && (
+                <Profil onMode={'admin'}/>
             )}
 
             
-            {Actifpage === 'creation' && (
+            {actifPage === 'creation' && (
                 <AdminCreation/>
             )}
 
             
-            {Actifpage === 'commande' && (
-                <Admin_commande/>
+            {actifPage === 'commande' && (
+                <AdminCommande/>
             )}
 
-            {Actifpage === 'site' && (
+            {actifPage === 'site' && (
                 <div>
-                    <Admin_site/>
+                    <AdminSite/>
                 </div>
             )}
 
