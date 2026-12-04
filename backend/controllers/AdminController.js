@@ -1,3 +1,4 @@
+import { envoyerErreur } from "../utils/erreur.js";
 
 import { 
     Ajout_annees_service,
@@ -28,8 +29,8 @@ export const Ajout_annees_controllers = async(req, res) => {
 
         return res.status(201).json({'message': 'annees créer'})
 
-    } catch(error) {
-        console.error('error annees controller :', error)
+    } catch (error) {
+        return envoyerErreur(res, error)
     }
 }
 
@@ -41,8 +42,8 @@ export const Ajout_marque_controllers = async(req, res) => {
 
         return res.status(201).json({'message': 'marque créer'})
 
-    } catch(error) {
-        console.error('error marque controller :', error)
+    } catch (error) {
+        return envoyerErreur(res, error)
     }
 }
 
@@ -55,8 +56,8 @@ export const Ajout_model_controllers = async(req, res) => {
 
         return res.status(201).json({'message': 'model créer'})
 
-    } catch(error) {
-        console.error('error model controller :', error)
+    } catch (error) {
+        return envoyerErreur(res, error)
     }
 }
 
@@ -69,7 +70,7 @@ export const Creation_vehicule_controller = async(req, res) => {
         return res.status(201).json({'message': 'vehicule créer'})
 
     } catch (error) {
-        console.error('error vehicule controller', error)
+        return envoyerErreur(res, error)
     }
 }
 
@@ -83,7 +84,7 @@ export const Ajout_produit_Controller = async(req, res) => {
         return res.status(201).json({'message': 'produit créer'})
 
     } catch (error) {
-        console.error('error controller :', error)
+        return envoyerErreur(res, error)
     }
 }
 
@@ -97,10 +98,7 @@ export const delete_product_controller = async(req, res) => {
         return res.status(200).json({'message': 'produit supprimé'})
 
     } catch (error) {
-        console.log('erreur :', error)
-        return res.status(500).json({
-            'message': 'probleme dans le delete controller'
-        })
+        return envoyerErreur(res, error)
     }
 }
 
@@ -119,10 +117,7 @@ export const obtenir_product_admin_controller = async(req, res) => {
         })
 
     } catch (error) {
-        console.log('erreur :', error)
-        return res.status(500).json({
-            'message': 'probleme dans le product admin controller'
-        })
+        return envoyerErreur(res, error)
     }
 }
 
@@ -135,10 +130,7 @@ export const obtenir_commande_controller = async(req, res) => {
             'commande': commande
         })
     } catch (error) {
-        console.log('erreur :', error)
-        return res.status(500).json({
-            'message': 'probleme dans le commande admin controller'
-        })
+        return envoyerErreur(res, error)
     }
 }
 
@@ -153,10 +145,7 @@ export const modify_commande_controller = async(req, res) => {
             'message': 'commande modifié avec succés'
         })
     } catch (error) {
-        console.log('erreur :', error)
-        return res.status(500).json({
-            'message': 'probleme dans le controller'
-        })
+        return envoyerErreur(res, error)
     }
 }
 
@@ -170,10 +159,7 @@ export const nb_commande_controller = async(req, res) => {
         })
 
     } catch (error) {
-        console.log('erreur :', error)
-        return res.status(500).json({
-            'message': 'probleme dans le controller'
-        })
+        return envoyerErreur(res, error)
     }
 }
 
@@ -187,10 +173,7 @@ export const chiffre_affaire_controller = async(req, res) => {
         })
 
     } catch (error) {
-        console.log('erreur :', error)
-        return res.status(500).json({
-            'message': 'probleme dans le controller'
-        })
+        return envoyerErreur(res, error)
     }
 }
 
@@ -204,10 +187,7 @@ export const stock_critique_controller = async(req, res) => {
         })
 
     } catch (error) {
-        console.log('erreur :', error)
-        return res.status(500).json({
-            'message': 'probleme dans le controller'
-        })
+        return envoyerErreur(res, error)
     }
 }
 
@@ -225,9 +205,6 @@ export const product_critique_controller = async(req, res) => {
         })
         
     } catch (error) {
-        console.log('erreur :', error)
-        return res.status(500).json({
-            'message': 'probleme dans le controller'
-        })
+        return envoyerErreur(res, error)
     }
 }

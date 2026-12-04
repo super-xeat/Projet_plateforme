@@ -1,3 +1,4 @@
+import { envoyerErreur } from "../utils/erreur.js";
  
 import { 
     Get_categorie_service,
@@ -25,7 +26,7 @@ export const Get_categorie_controller = async(req, res) => {
         })
 
     } catch (error) {
-        console.log('erreur get du controller :', error)       
+        return envoyerErreur(res, error)
     }
 }
 
@@ -38,7 +39,7 @@ export const Get_marque_controller = async(req, res) => {
         })
 
     } catch (error) {
-        console.log('erreur get du controller :', error)       
+        return envoyerErreur(res, error)
     }
 }
 
@@ -52,7 +53,7 @@ export const Get_model_controller = async(req, res) => {
         })
 
     } catch (error) {
-        console.log('erreur get du controller :', error)       
+        return envoyerErreur(res, error)
     }
 }
 
@@ -66,7 +67,7 @@ export const Get_annees_controller = async(req, res) => {
         })
 
     } catch (error) {
-        console.log('erreur get du controller :', error)       
+        return envoyerErreur(res, error)
     }
 }
 
@@ -79,7 +80,7 @@ export const Obtenir_vehicule_controller = async(req, res) => {
         })
 
     } catch (error) {
-        console.log('erreur get du controller :', error)       
+        return envoyerErreur(res, error)
     }
 }
 
@@ -100,11 +101,8 @@ export const Obtenir_produit_controller = async(req, res) => {
             'message': 'product success'
         })
 
-    } catch(error) {
-        console.log('erreur du controller :', error)
-        return res.status(error.status || 500).json({
-            'message': error.message || 'Erreur serveur'
-        })
+    } catch (error) {
+        return envoyerErreur(res, error)
     }
 }
 
@@ -117,11 +115,8 @@ export const Obtenir_produit_card_controller = async(req, res) => {
             'message': 'product success'
         })
         
-    } catch(error) {
-        console.log('erreur du controller :', error)
-        return res.status(500).json({
-            'message': 'Erreur serveur'
-        })
+    } catch (error) {
+        return envoyerErreur(res, error)
     }
 }
 
@@ -139,8 +134,7 @@ export const Obtenir_product_all_controller = async(req, res) => {
         }) 
 
     } catch (error) {
-        console.log('error :', error)
-        return res.status(500).json({'message': 'erreur serveur'})
+        return envoyerErreur(res, error)
     }
 }
 
@@ -157,8 +151,7 @@ export const Recherche_product_controller = async(req, res) => {
         })
 
     } catch (error) {
-        console.log('erreur controller :', error)
-        return res.status(400).json({'message': error})
+        return envoyerErreur(res, error)
     }
 }
 

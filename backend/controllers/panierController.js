@@ -1,3 +1,4 @@
+import { envoyerErreur } from "../utils/erreur.js";
 import { 
     Obtenir_panier_service,
     Ajouter_panier_ou_creer,
@@ -17,8 +18,7 @@ export const Obtenir_panier_controller = async(req, res) => {
         })
 
     } catch (error) {
-        console.log('erreur dans le controller', error)
-        return res.status(500).json({'message': 'erreur serveur'})
+        return envoyerErreur(res, error)
     } 
 }
 
@@ -37,18 +37,17 @@ export const Ajouter_panier_creer_controller = async(req, res) => {
             'message': 'quantity mis a jour'
             })
         } else if (response === 2) {
-            return res.status(200).json({
+            return res.status(201).json({
             'message': 'produit ajouté'
             })
         } else {
-            return res.status(200).json({
+            return res.status(201).json({
             'message': 'panier créer et produit ajouté'
             })
         }
 
     } catch (error) {
-        console.log('error dans le controller :', error)
-        return res.status(500).json({'message': 'erreur serveur'})
+        return envoyerErreur(res, error)
     }
 }
 
@@ -61,8 +60,7 @@ export const delete_product_controller = async(req, res) => {
         return res.status(200).json({'success': 'product delete'})
 
     } catch (error) {
-        console.log('error dans le controller :', error)
-        return res.status(500).json({'message': 'erreur serveur'})
+        return envoyerErreur(res, error)
     }
 }
 
@@ -75,8 +73,7 @@ export const delete_all_controller = async(req, res) => {
         return res.status(200).json({'message': 'panier vidé'})
 
     } catch (error) {
-        console.log('error', error)
-        return res.status(500).json({'message': error})
+        return envoyerErreur(res, error)
     }
 }
 
@@ -90,7 +87,6 @@ export const update_quantity_controller = async(req, res) => {
         return res.status(200).json({'success': 'quantity update'})
 
     } catch (error) {
-        console.log('error dans le controller :', error)
-        return res.status(500).json({'message': 'erreur serveur'})
+        return envoyerErreur(res, error)
     }
 }

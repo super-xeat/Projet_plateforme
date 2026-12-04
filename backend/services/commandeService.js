@@ -37,13 +37,13 @@ export const commande_panier_service = async(connection, id_commande, id_product
 export const passer_commande_service = async(id_user) => {
     
     if (!id_user) {
-        throw {statut: 400, 'message': 'il manque id'}
+        throw {status: 400, 'message': 'il manque id'}
     }
 
     const adresse_livraison = await trouver_adresse(id_user)
 
     if (!adresse_livraison) {
-        throw {statut: 400, 'message': 'il manque adresse'}
+        throw {status: 400, 'message': 'il manque adresse'}
     }
 
     const panierProd = await trouver_panierProduct(id_user) 
@@ -97,7 +97,7 @@ export const passer_commande_service = async(id_user) => {
 
 export const product_cours_service = async(id_commande, statut) => {
     if (!id_commande || !statut) {
-        throw {statut: 400, 'message': 'id commande ou statut manquant'}
+        throw {status: 400, 'message': 'id commande ou statut manquant'}
     }
     const product_commande = await product_commande_cours(id_commande, statut)
     
@@ -106,7 +106,7 @@ export const product_cours_service = async(id_commande, statut) => {
 
 export const product_passer_service = async(id_commande, statut) => {
     if (!id_commande || !statut) {
-        throw {statut: 400, 'message': 'id commande ou statut manquant'}
+        throw {status: 400, 'message': 'id commande ou statut manquant'}
     }
     const product_commande = await product_commande_passer(id_commande, statut)
     return product_commande
@@ -115,7 +115,7 @@ export const product_passer_service = async(id_commande, statut) => {
 
 export const commande_cours_service = async(id_user) => {
     if (!id_user) {
-        throw {statut: 400, 'message': 'user manquant'}
+        throw {status: 400, 'message': 'user manquant'}
     }
     const commande = await commande_cours(id_user)
     
@@ -130,7 +130,7 @@ export const commande_cours_service = async(id_user) => {
 
 export const commande_passer_service = async(id_user) => {
     if (!id_user) {
-        throw {statut: 400, 'message': 'user manquant'}
+        throw {status: 400, 'message': 'user manquant'}
     }
     const commande = await commande_passer(id_user)
 

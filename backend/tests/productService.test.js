@@ -2,7 +2,7 @@ import {Get_categorie_service} from '../services/productService.js'
 import { Get_categorie } from '../models/product.js'
 
 
-jest.mock('../model/product.js', ()=>({
+jest.mock('../models/product.js', ()=>({
     Get_categorie: jest.fn()
 }))
 

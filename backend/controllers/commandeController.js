@@ -1,3 +1,4 @@
+import { envoyerErreur } from "../utils/erreur.js";
 
 
 import { passer_commande_service, 
@@ -23,8 +24,7 @@ export const commande_panier_controller = async(req, res) => {
         })
 
     } catch (error) {
-        console.log('erreur dans le controller :', error)
-        return res.status(500).json({'message': 'erreur controller'})
+        return envoyerErreur(res, error)
     }
 }
 
@@ -33,13 +33,12 @@ export const commande_cours_controller = async(req, res) => {
         const id_user = req.user.id
         const commande = await commande_cours_service(id_user)
         
-        return res.status(201).json({
+        return res.status(200).json({
             'commande_cours': commande
         })
         
     } catch (error) {
-        console.log('erreur dans le controller :', error)
-        return res.status(500).json({'message': 'erreur controller'})
+        return envoyerErreur(res, error)
     }
 }
 
@@ -49,12 +48,11 @@ export const commande_passer_controller = async(req, res) => {
         const id_user = req.user.id
         const commande = await commande_passer_service(id_user)
 
-        return res.status(201).json({
+        return res.status(200).json({
             'commande_passer': commande
         })
 
     } catch (error) {
-        console.log('erreur dans le controller :', error)
-        return res.status(500).json({'message': 'erreur controller'})
+        return envoyerErreur(res, error)
     }
 }

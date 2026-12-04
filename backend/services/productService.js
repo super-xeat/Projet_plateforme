@@ -107,7 +107,7 @@ export const Recherche_product_service = async(query) => {
 
     
     if (result.length === 0) {
-        throw {status: 400, 'message': 'aucun produit'}
+        throw {status: 404, 'message': 'aucun produit'}
     }
 
     return result

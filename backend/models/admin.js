@@ -20,7 +20,6 @@ export const Ajout_model = async(model, id_marque) => {
     await db.query(sql_ajouter_model, [model, id_marque])
 }
 
-// -----------------------------------------------
 
 
 const sql_creation_vehicule = `INSERT INTO vehicule(name, id_model, id_annees) VALUES (?, ?, ?)`
@@ -30,14 +29,12 @@ export const Creation_vehicule = async(name, id_model, id_annees) => {
 }
 
 
-// -------------------------------------------------
 const sql_ajouter_produit = `INSERT INTO product(name, description, price, image, id_categorie, stock) VALUES (?, ?, ?, ?, ?, ?)`
 export const Ajout_product = async(name, description, price, image, id_categorie, stock) => {
     const product = await db.query(sql_ajouter_produit, [name, description, price, image, id_categorie, stock])
     console.log('product :', product)
     return product
 }
-// values doit etre une liste 
 
 const sql_liaison_product = `INSERT INTO product_vehicule(id_product, id_vehicule) VALUES ?` 
 export const Ajout_liaison_vehicule = async(values) => { 
@@ -63,7 +60,6 @@ export const Obtenir_products_all_admin = async(limit, offset) => {
 }
  
 
-//----------------------------------------
 
 
 const sql_delete = `DELETE FROM product WHERE id_product = ?`

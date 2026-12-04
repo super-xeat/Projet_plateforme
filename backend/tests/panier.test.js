@@ -28,19 +28,19 @@ beforeEach(() => {
 
 test('modifie le bon produit', async()=> {
     await update_quantity_service(4, 1, 10)
-    except(update_quantity).toHaveBeenCalledWith(4, 1, 10)
+    expect(update_quantity).toHaveBeenCalledWith(4, 1, 10)
 })
 
 test.each([
     [0, 1, 10],
     [-3, 1, 10],
 ])('refuse la quantité %p', async (quantity, id_product, id_panier) => {
-    await expect(update_quantity_service(quantity, id_product, id_panier)).rejects.toMatchObject({ erreur: 'champs manquant' })
+    await expect(update_quantity_service(quantity, id_product, id_panier)).rejects.toMatchObject({ status: 400, message: 'champs manquant' })
     expect(update_quantity).not.toHaveBeenCalled()
 })
 
 test('refuse si il manque un champs', async()=> {
-    await expect(Ajouter_panier_ou_creer(2, 3, undefined)).rejects.toMatchObject({statut: 404})
+    await expect(Ajouter_panier_ou_creer(2, 3, undefined)).rejects.toMatchObject({status: 400})
     expect(verify_panier).not.toHaveBeenCalled()
 })
 

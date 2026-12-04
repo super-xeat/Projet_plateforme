@@ -1,3 +1,4 @@
+import { envoyerErreur } from "../utils/erreur.js";
 
 import { UserService_create, 
     Login_service, 
@@ -12,19 +13,17 @@ export const userController = async(req, res) => {
 
     try {
         const {nom, prenom, email, mot_de_passe, adresse, pseudo} = req.body
-        console.log('req body :', req.body)
 
         if (!nom || !prenom || !email || !mot_de_passe || !adresse || !pseudo) {
 
-            return res.status(500).json({'erreur': 'il manque des champs'})
+            return res.status(400).json({'message': 'il manque des champs'})
         }
         await UserService_create(nom, prenom, email, mot_de_passe, adresse, pseudo)
 
         return res.status(201).json({'message': 'user créer'})
         
     } catch (error) {
-        console.log('erreur :', error)
-        return res.status(500).json({'message': error})
+        return envoyerErreur(res, error)
     }
 }
 
@@ -57,8 +56,7 @@ export const Login_controller = async(req, res) => {
         return res.status(200).json(user_trouver)
 
     } catch (error) {
-        console.log('erreur :', error)
-        return res.status(500).json({'message': error})
+        return envoyerErreur(res, error)
     }
 }
 
@@ -71,7 +69,7 @@ export const Logout = async(req, res) => {
             'message':'déconnexion réussi'
         })
     } catch (error) {
-        return res.status(500).json({'erreur': 'erreur serveur'})
+        return envoyerErreur(res, error)
     }
 }
 
@@ -84,7 +82,7 @@ export const User_all_controller = async(req, res) => {
         })
 
     } catch (error) {
-        return res.status(400).json({'message': 'erreur users dans le controller'})
+        return envoyerErreur(res, error)
     }
 }
 
@@ -100,8 +98,7 @@ export const update_user_controller = async(req, res) => {
         })
 
     } catch (error) {
-        console.log('error :', error)
-        return res.status(400).json({'message': 'erreur dans le controller'})
+        return envoyerErreur(res, error)
     }
 }
 
@@ -115,7 +112,7 @@ export const obtenir_user_controller = async(req, res) => {
             'user': user
         })
     } catch (error) {
-        return res.status(400).json({'message': 'erreur dans le controller'})
+        return envoyerErreur(res, error)
     }
 }
 

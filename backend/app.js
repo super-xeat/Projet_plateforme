@@ -12,6 +12,7 @@ import routeProduct from './routes/productRoute.js'
 import panierRoute from './routes/panierRoute.js';
 import commandeRoute from './routes/commande.js';
 import { Authentificate } from './middleware/verif_token.js';
+import { limiteGlobale } from './middleware/rateLimit.js';
 
 const app = express()
 app.use(cors({
@@ -19,6 +20,7 @@ app.use(cors({
     credentials: true
 }))
 app.use(express.json())
+app.use('/api', limiteGlobale)
 app.use(cookieParser())
 
 

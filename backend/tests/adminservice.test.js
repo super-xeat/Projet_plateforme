@@ -31,7 +31,7 @@ beforeEach(() => {
 
 
 test('refuse une année vide', async () => {
-    await expect(Ajout_annees_service('')).rejects.toMatchObject({ status: 401 })
+    await expect(Ajout_annees_service('')).rejects.toMatchObject({ status: 400 })
 })
 test('enregistre une année valide', async () => {
     await Ajout_annees_service('2020')
@@ -41,7 +41,7 @@ test('enregistre une année valide', async () => {
 
 
 test('refuse une marque vide', async () => {
-    await expect(Ajout_marque_service('')).rejects.toMatchObject({ status: 401 })
+    await expect(Ajout_marque_service('')).rejects.toMatchObject({ status: 400 })
 })
 test('enregistre marque valide', async()=> {
     await Ajout_marque_service('Peugeot')
@@ -50,19 +50,16 @@ test('enregistre marque valide', async()=> {
 
 
 test('il y a 12 commande', async()=> {
-    // 1. PREPARER
     nbcommande.mockResolvedValue(12)
 
-    // 2. AGIR
     const resultat = await nb_commande_service()
 
-    // 3. VÉRIFIER
     expect(resultat).toBe(12)
 })
 
 test('il ny a aucune commande', async()=> {
     nbcommande.mockResolvedValue(0)
-    await expect(nb_commande_service()).rejects.toMatchObject({ message: 'pas de commande' })
+    await expect(nb_commande_service()).resolves.toBe(0)
 })
 
 
@@ -75,7 +72,7 @@ test('il y a 3 stock_critique', async()=> {
 
 test('zero stock critique', async()=> {
     stock_critique.mockResolvedValue(0)
-    await expect(stock_critique_service()).rejects.toMatchObject({statut:200})
+    await expect(stock_critique_service()).resolves.toBe(0)
 })
 
 

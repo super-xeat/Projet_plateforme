@@ -16,8 +16,7 @@ export const UserService_create = async(nom, prenom, email, mdp, adresse, pseudo
  
     const user_trouver = await find_user(nom, email)
     if (user_trouver) {
-        throw {status: 500 ,'message': 'user trouvé'}
-        // throw renvoi l'erreur au controller
+        throw {status: 409, 'message': 'utilisateur déjà existant'}
         
     } else {
         const mot_de_passe = await bcrypt.hash(mdp, 10)
@@ -30,7 +29,7 @@ export const UserService_create = async(nom, prenom, email, mdp, adresse, pseudo
 export const Login_service = async(email, password) => {
 
     if (!email || !password) {
-        throw {status: 400, 'messsage': 'il manque un champs'}
+        throw {status: 400, 'message': 'il manque un champs'}
     }
     
     const user_result = await Login(email)
@@ -46,7 +45,6 @@ export const Login_service = async(email, password) => {
         throw {status: 401, 'message': 'erreur identifiant'}
     }
     
-    // construction du toekn
     const token = jwt.sign(
  
         { "id": user.id_user, "role": user.role },
@@ -63,7 +61,7 @@ export const User_all_service = async() => {
 
     const users = await User_all()
     if (users.length === 0) {
-        throw {status: 400, 'message':'liste de user vide'}
+        throw {status: 404, 'message':'liste de user vide'}
     }
 
     return users
