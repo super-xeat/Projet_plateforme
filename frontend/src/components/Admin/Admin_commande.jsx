@@ -10,7 +10,7 @@ export default function Admin_commande() {
 
     async function obtenir_commande() {
         try {
-            const response = await fetch('http://localhost:8000/api/admin/obtenir_commande', {
+            const response = await fetch('/api/admin/obtenir_commande', {
                 method: 'GET',
                 credentials: 'include'
             })
@@ -27,7 +27,7 @@ export default function Admin_commande() {
 
     async function modify_commande(statut, id_commande) {
         try {
-            const response = await fetch(`http://localhost:8000/api/admin/modify_commande/${id_commande}`, {
+            const response = await fetch(`/api/admin/modify_commande/${id_commande}`, {
                 method: 'PATCH',
                 credentials: 'include',
                 headers: {'content-type': 'application/json'},

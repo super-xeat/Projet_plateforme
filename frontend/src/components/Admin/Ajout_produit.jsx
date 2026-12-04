@@ -27,7 +27,7 @@ export default function Ajout_produit({onbutton}) {
 
     async function Creation_produit() {
         try {
-            const response = await fetch('http://localhost:8000/api/admin/ajout_produit', {
+            const response = await fetch('/api/admin/ajout_produit', {
                 method: 'POST',
                 headers: {'content-type': 'application/json'},
                 credentials: 'include',

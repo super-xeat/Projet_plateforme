@@ -35,7 +35,7 @@ export default function Profil({onmode}) {
     async function recup_profil(id_user) {
         
         try {
-            const response = await fetch(`http://localhost:8000/api/user/obtenir_user/${id_user}`, {
+            const response = await fetch(`/api/user/obtenir_user/${id_user}`, {
                 method: 'GET',
                 credentials: 'include'
             })
@@ -51,7 +51,7 @@ export default function Profil({onmode}) {
 
     async function update_profil(id_user) {
         try {
-            const response = await fetch(`http://localhost:8000/api/user/update_profil/${id_user}`, {
+            const response = await fetch(`/api/user/update_profil/${id_user}`, {
                 method: 'PATCH',
                 credentials: 'include',
                 headers: {'content-type': 'application/json'},
@@ -69,7 +69,7 @@ export default function Profil({onmode}) {
 
     async function nb_commande() {
         try {
-            const response = await fetch(`http://localhost:8000/api/admin/nb_commande`, {
+            const response = await fetch(`/api/admin/nb_commande`, {
                 method: 'GET',
                 credentials: 'include'
             })
@@ -84,7 +84,7 @@ export default function Profil({onmode}) {
 
     async function chiffre_affaire() {
         try {
-            const response = await fetch(`http://localhost:8000/api/admin/chiffre_affaire`, {
+            const response = await fetch(`/api/admin/chiffre_affaire`, {
                 method: 'GET',
                 credentials: 'include'
             })
@@ -99,7 +99,7 @@ export default function Profil({onmode}) {
 
     async function stock_critique() {
         try {
-            const response = await fetch(`http://localhost:8000/api/admin/stock_critique`, {
+            const response = await fetch(`/api/admin/stock_critique`, {
                 method: 'GET',
                 credentials: 'include'
             })
@@ -114,7 +114,7 @@ export default function Profil({onmode}) {
 
     async function nb_listeproduct(page) {
         try {
-            const response = await fetch(`http://localhost:8000/api/admin/product_critique_liste?page=${page}`, {
+            const response = await fetch(`/api/admin/product_critique_liste?page=${page}`, {
                 method: 'GET',
                 credentials: 'include'
             })
@@ -129,7 +129,7 @@ export default function Profil({onmode}) {
 
     async function commande_cours() {
         try {
-            const response = await fetch('http://localhost:8000/api/commande/commande_cours', {
+            const response = await fetch('/api/commande/commande_cours', {
                 method: 'GET',
                 credentials:'include'
             })
@@ -145,7 +145,7 @@ export default function Profil({onmode}) {
 
     async function commande_passer() {
         try {
-            const response = await fetch('http://localhost:8000/api/commande/commande_passer', {
+            const response = await fetch('/api/commande/commande_passer', {
                 method: 'GET',
                 credentials:'include'
             })

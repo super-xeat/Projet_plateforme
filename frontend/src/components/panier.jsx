@@ -17,7 +17,7 @@ export default function Panier() {
     console.log('profil ', profil)
     async function Recup_panier(userId) {
         try {
-            const response = await fetch(`http://localhost:8000/api/panier/obtenir_panier/${userId}`, {
+            const response = await fetch(`/api/panier/obtenir_panier/${userId}`, {
                 method: 'GET',
                 credentials: 'include'
             })
@@ -40,7 +40,7 @@ export default function Panier() {
 
     const Create_commande = async() => {
         try {
-            const response = await fetch('http://localhost:8000/api/commande/create_commande', {
+            const response = await fetch('/api/commande/create_commande', {
                 method: 'POST',
                 credentials: 'include',
             }) 
@@ -55,7 +55,7 @@ export default function Panier() {
 
     async function delete_product(id_product, id_panier) {
         try {
-            const response = await fetch(`http://localhost:8000/api/panier/delete_product/${id_product}/${id_panier}`, {
+            const response = await fetch(`/api/panier/delete_product/${id_product}/${id_panier}`, {
                 method: 'DELETE',
                 credentials: 'include'
             })
@@ -70,7 +70,7 @@ export default function Panier() {
 
     async function delete_all(id_panier) {
         try {
-            const response = await fetch(`http://localhost:8000/api/panier/delete_all/${id_panier}`, {
+            const response = await fetch(`/api/panier/delete_all/${id_panier}`, {
                 method: 'DELETE',
                 credentials: 'include'
             })
@@ -84,7 +84,7 @@ export default function Panier() {
 
     async function update_quantity(quantity, id_product, id_panier) {
         try {
-            const response = await fetch(`http://localhost:8000/api/panier/update_quantity/${id_product}/${id_panier}`, { 
+            const response = await fetch(`/api/panier/update_quantity/${id_product}/${id_panier}`, { 
                 method: 'PATCH',
                 credentials: 'include',
                 headers: {'content-type': 'application/json'},

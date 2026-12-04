@@ -28,7 +28,7 @@ export default function Authprovider({children}) {
     async function refresh() {
         setloading(true)
         try {
-            const response = await fetch('http://localhost:8000/api/me', {
+            const response = await fetch('/api/me', {
                 credentials:'include'
             })
             if (response.ok) {
@@ -52,7 +52,7 @@ export default function Authprovider({children}) {
     async function Login(email, password) {
         
         try {
-            const response = await fetch('http://localhost:8000/api/user/login', {
+            const response = await fetch('/api/user/login', {
                 method: 'POST',
                 headers: {'content-type': 'application/json'},
                 credentials: 'include',
@@ -84,7 +84,7 @@ export default function Authprovider({children}) {
     }
 
     async function Logout() {
-        await fetch('http://localhost:8000/api/user/logout', {
+        await fetch('/api/user/logout', {
             method: 'POST',
             credentials: 'include'
         })
@@ -93,7 +93,7 @@ export default function Authprovider({children}) {
 
     async function Get_categorie() {
         try {
-            const response = await fetch('http://localhost:8000/api/product/obtenir_categorie', {
+            const response = await fetch('/api/product/obtenir_categorie', {
                 method: 'GET',
             })
             if (response.ok) {
@@ -107,7 +107,7 @@ export default function Authprovider({children}) {
 
     async function Get_marque() {
         try {
-            const response = await fetch('http://localhost:8000/api/product/obtenir_marque', {
+            const response = await fetch('/api/product/obtenir_marque', {
                 method: 'GET',
             })
             if (response.ok) {
@@ -121,7 +121,7 @@ export default function Authprovider({children}) {
 
     async function Get_model() {
         try {
-            const response = await fetch('http://localhost:8000/api/product/obtenir_model', {
+            const response = await fetch('/api/product/obtenir_model', {
                 method: 'GET',
             })
             if (response.ok) {
@@ -135,7 +135,7 @@ export default function Authprovider({children}) {
 
     async function Get_annees() {
         try {
-            const response = await fetch('http://localhost:8000/api/product/obtenir_annees', {
+            const response = await fetch('/api/product/obtenir_annees', {
                 method: 'GET',
             })
             if (response.ok) {
@@ -149,7 +149,7 @@ export default function Authprovider({children}) {
 
     async function Get_vehicule() {
         try {
-            const response = await fetch('http://localhost:8000/api/product/obtenir_vehicule', {
+            const response = await fetch('/api/product/obtenir_vehicule', {
                 method: 'GET',
             })
             if (response.ok) {
@@ -163,7 +163,7 @@ export default function Authprovider({children}) {
 
     async function Ajouter_Panier(id_product, quantity, id_user) {
         try {
-            const response = await fetch('http://localhost:8000/api/panier/panier_creation_update', {
+            const response = await fetch('/api/panier/panier_creation_update', {
                 method: 'POST',
                 credentials: 'include',
                 headers: {'content-type': 'application/json'},

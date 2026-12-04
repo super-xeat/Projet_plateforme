@@ -24,7 +24,7 @@ export default function Admin_site() {
     async function Produits(categorie, page) {
 
         try {
-            const response = await fetch(`http://localhost:8000/api/admin/obtenir_prod?id_categorie=${categorie}&page=${page}`, {
+            const response = await fetch(`/api/admin/obtenir_prod?id_categorie=${categorie}&page=${page}`, {
                 method: 'GET',
                 credentials: 'include'
             })
@@ -41,7 +41,7 @@ export default function Admin_site() {
 
     async function Delete_product(product_id) {
         try {
-            const response = await fetch(`http://localhost:8000/api/admin/supprimer_produit/${product_id}`, {
+            const response = await fetch(`/api/admin/supprimer_produit/${product_id}`, {
                 method: 'DELETE',
                 credentials: 'include'
             })
@@ -57,7 +57,7 @@ export default function Admin_site() {
     
     async function Obtenir_user() {
         try {
-            const response = await fetch('http://localhost:8000/api/user/obtenir_users', {
+            const response = await fetch('/api/user/obtenir_users', {
                 method: 'GET',
                 credentials: 'include'
             })

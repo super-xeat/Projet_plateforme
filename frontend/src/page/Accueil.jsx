@@ -21,7 +21,7 @@ export default function Accueil() {
 
     async function Formulaire(params) {
         try {
-            const response = await fetch(`http://localhost:8000/api/product/recherche_product${params}`, {
+            const response = await fetch(`/api/product/recherche_product${params}`, {
                 method: 'GET',
                 credentials: 'include'
             })

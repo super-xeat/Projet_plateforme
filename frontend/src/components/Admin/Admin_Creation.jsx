@@ -48,7 +48,7 @@ export default function AdminCreation() {
 
     async function Creation_annees(annees) {
         try {
-            const response = await fetch('http://localhost:8000/api/admin/creation_annees', {
+            const response = await fetch('/api/admin/creation_annees', {
                 method: 'POST',
                 headers: {'content-type': 'application/json'},
                 credentials: 'include',
@@ -68,7 +68,7 @@ export default function AdminCreation() {
 
     async function Creation_marque(marque) {
         try {
-            const response = await fetch('http://localhost:8000/api/admin/creation_marque', {
+            const response = await fetch('/api/admin/creation_marque', {
                 method: 'POST',
                 headers: {'content-type': 'application/json'},
                 credentials:'include',
@@ -87,7 +87,7 @@ export default function AdminCreation() {
 
     async function Creation_model(model, idmarque) {
         try {
-            const response = await fetch('http://localhost:8000/api/admin/creation_model', {
+            const response = await fetch('/api/admin/creation_model', {
                 method: 'POST',
                 credentials: 'include',
                 headers: {'content-type': 'application/json'},
@@ -108,7 +108,7 @@ export default function AdminCreation() {
     async function Creation_vehicule(namevoiture, idmodel, idannees) {
 
         try {
-            const response = await fetch('http://localhost:8000/api/admin/creation_vehicule', {
+            const response = await fetch('/api/admin/creation_vehicule', {
                 method: 'POST',
                 headers: {'content-type':'application/json'},
                 credentials: 'include',

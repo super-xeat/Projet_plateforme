@@ -24,7 +24,7 @@ export default function Catalogue() {
 
     async function Obtenir_product(id_categorie, page, recherche) {
         try {
-            const response = await fetch(`http://localhost:8000/api/product/obtenir_product/${id_categorie}?valeur=${encodeURIComponent(recherche)}&page=${page}`, {
+            const response = await fetch(`/api/product/obtenir_product/${id_categorie}?valeur=${encodeURIComponent(recherche)}&page=${page}`, {
                 method: 'GET'              
             })
 
@@ -41,7 +41,7 @@ export default function Catalogue() {
 
     async function Obtenir_all(page, recherche) {
         try {
-            const response = await fetch(`http://localhost:8000/api/product/obtenir_all?valeur=${encodeURIComponent(recherche)}&page=${page}`)
+            const response = await fetch(`/api/product/obtenir_all?valeur=${encodeURIComponent(recherche)}&page=${page}`)
             if (response.ok) {
                 const data = await response.json()
                 setlisteproduct(data.productAll)

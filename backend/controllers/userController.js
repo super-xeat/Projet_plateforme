@@ -40,7 +40,7 @@ export const Login_controller = async(req, res) => {
         res.cookie('token', token, {
             httpOnly: true,
             sameSite: 'lax',
-            secure: false,
+            secure: process.env.NODE_ENV === 'production',
             maxAge: 3 * 60 * 60 * 1000 
         });
 
@@ -63,7 +63,11 @@ export const Login_controller = async(req, res) => {
 export const Logout = async(req, res) => {
 
     try {
-        res.clearCookie('token')
+        res.clearCookie('token', {
+            httpOnly: true,
+            sameSite: 'lax',
+            secure: process.env.NODE_ENV === 'production'
+        })
         
         return res.status(200).json({
             'message':'déconnexion réussi'

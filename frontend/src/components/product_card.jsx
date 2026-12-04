@@ -27,7 +27,7 @@ export default function ProductCard() {
 
     async function ProductCard_detail(id_product) {
         try {
-            const response = await fetch(`http://localhost:8000/api/product/obtenir_product_card/${id_product}`, {
+            const response = await fetch(`/api/product/obtenir_product_card/${id_product}`, {
                 method: 'GET'
             })
 

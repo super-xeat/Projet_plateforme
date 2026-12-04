@@ -29,7 +29,7 @@ export default function Register() {
     async function Inscription() {
 
         try {
-            const response = await fetch(`http://localhost:8000/api/user/register`, {
+            const response = await fetch(`/api/user/register`, {
                 method: 'POST',
                 headers: {'content-type': 'application/json'},
                 body: JSON.stringify(user)
