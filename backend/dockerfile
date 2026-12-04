@@ -1,13 +1,16 @@
-FROM node:20-alpine 
+FROM node:20-alpine
 
 WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm install
+# Dépendances de production uniquement (sans Jest ni Babel)
+RUN npm ci --omit=dev
 
 COPY . .
 
 EXPOSE 8000
 
-CMD ["npm", "run", "dev"]
+# Production : node app.js
+# En local, docker-compose.yml remplace cette commande par nodemon
+CMD ["npm", "start"]
