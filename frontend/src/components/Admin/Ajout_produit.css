@@ -78,7 +78,6 @@
     background-color: rgb(245, 35, 35);
 }
 
-/* ===================== RESPONSIVE ===================== */
 
 @media (max-width: 1024px) {
     .conteneur form {
@@ -87,8 +86,6 @@
 }
 
 @media (max-width: 768px) {
-    /* Le formulaire prend tout l'écran sous la barre admin,
-       au-dessous de la sidebar et de la navbar mobiles (z-index 99/100) */
     .conteneur {
         position: fixed;
         top: 10vh;

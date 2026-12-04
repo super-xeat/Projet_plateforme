@@ -121,7 +121,6 @@
   color: grey;
 }
 
-/* ===================== RESPONSIVE ===================== */
 
 @media (max-width: 1024px) {
     .admin-select {
@@ -145,7 +144,6 @@
         height: auto;
     }
 
-    /* Les champs passent à la ligne au lieu de s'écraser */
     .input-group {
         flex-wrap: wrap;
         height: auto;

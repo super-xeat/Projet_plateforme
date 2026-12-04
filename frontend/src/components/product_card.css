@@ -16,8 +16,6 @@
 h5 {
     color: yellow;
 }
-/* Toutes les images ont la même taille, quel que soit leur format d'origine :
-   le cadre est carré et l'image est recadrée pour le remplir */
 .image_product {
     width: 45%;
     aspect-ratio: 1 / 1;
@@ -142,14 +140,12 @@ h5 {
 }
 
 
-/* ===================== RESPONSIVE ===================== */
 
 @media (max-width: 768px) {
     .Product_card {
         padding: 1.5rem 1rem;
     }
 
-    /* Image au-dessus, informations en dessous */
     .product {
         flex-direction: column;
         gap: 1.5rem;

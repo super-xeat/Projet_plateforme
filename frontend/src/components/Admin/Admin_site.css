@@ -36,7 +36,6 @@
     margin-bottom: 1rem;
 }
 
-/* -------------------------------------------- */
 
 .tableau {
     width: 100%;
@@ -87,7 +86,6 @@ td, th {
     border: 1px solid rgb(127, 126, 126);
 }
 
-/* -------------------------------- */
 
 table {
     background-color: rgb(12, 12, 12);
@@ -114,7 +112,6 @@ thead th, tbody td , tfoot td {
     margin-left: 1rem;
 }
 
-/* -------------------------------------- */
 
 .pagination {
     display: flex;
@@ -156,7 +153,6 @@ thead th, tbody td , tfoot td {
     object-fit: cover;
 }
 
-/* ===================== RESPONSIVE ===================== */
 
 @media (max-width: 768px) {
     .product_admin_site {
@@ -177,7 +173,6 @@ thead th, tbody td , tfoot td {
         gap: 0.75rem;
     }
 
-    /* Les tableaux défilent horizontalement au lieu de déborder */
     .product_admin_site table {
         display: block;
         overflow-x: auto;

@@ -72,7 +72,6 @@
     border-radius: 20px;
 }
 
-/* Champ e-mail invalide et message d'erreur */
 .form_register input.input_erreur {
     border-color: rgb(255, 80, 80);
 }
@@ -85,7 +84,6 @@
     padding-left: 0.5rem;
 }
 
-/* ===================== RESPONSIVE ===================== */
 
 @media (max-width: 1024px) {
     .register1 {
@@ -124,7 +122,6 @@
         padding: 1.5rem 1rem;
     }
 
-    /* Nom et prénom l'un sous l'autre */
     .nom_prenom {
         flex-direction: column;
     }

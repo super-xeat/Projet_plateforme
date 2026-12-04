@@ -5,13 +5,10 @@
     margin: 0;
 }
 
-/* Police style garage / sport automobile :
-   Rajdhani pour le texte, Russo One pour les titres */
 body {
     font-family: 'Rajdhani', 'Arial Narrow', sans-serif;
 }
 
-/* Les boutons et champs n'héritent pas de la police par défaut */
 button, input, select, textarea {
     font-family: inherit;
 }

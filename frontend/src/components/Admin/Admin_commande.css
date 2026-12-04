@@ -31,9 +31,6 @@
 }
 
 
-/* ===================== RESPONSIVE ===================== */
-/* En mobile, la sidebar devient un menu caché (voir Admin.css) :
-   le contenu reprend toute la largeur, sous la barre du haut. */
 
 @media (max-width: 768px) {
     .Admin_commande {
@@ -47,7 +44,6 @@
         font-size: 1.4rem;
     }
 
-    /* Le tableau défile horizontalement au lieu de déborder */
     .Admin_commande table {
         display: block;
         overflow-x: auto;

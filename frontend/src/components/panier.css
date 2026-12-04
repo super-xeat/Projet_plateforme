@@ -243,7 +243,6 @@
 
 
 
-/* ===================== RESPONSIVE ===================== */
 
 @media (max-width: 1024px) {
     .panier {
@@ -282,7 +281,6 @@
         padding: 0.6rem 1rem;
     }
 
-    /* Le récapitulatif passe sous la liste des articles */
     .panier1 {
         flex-direction: column;
     }

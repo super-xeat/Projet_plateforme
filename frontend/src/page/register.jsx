@@ -46,7 +46,6 @@ export default function Register() {
 
     const handleUser = (e) => {
         setUser({...user, [e.target.name]: e.target.value})
-        // le message d'erreur disparaît dès que l'utilisateur corrige son e-mail
         if (e.target.name === 'email' && erreurEmail) {
             setErreurEmail('')
         }
@@ -58,7 +57,7 @@ export default function Register() {
         const erreur = verifierEmail(user.email)
         if (erreur) {
             setErreurEmail(erreur)
-            return // on n'envoie pas la requête si l'e-mail est invalide
+            return
         }
 
         Inscription({...user, email: user.email.trim()})
