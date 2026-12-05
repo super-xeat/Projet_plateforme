@@ -217,7 +217,7 @@ CREATE TABLE `product_commande` (
   PRIMARY KEY (`id_commande`,`id_product`),
   KEY `id_product` (`id_product`),
   CONSTRAINT `product_commande_ibfk_1` FOREIGN KEY (`id_commande`) REFERENCES `commande` (`id_commande`) ON DELETE CASCADE,
-  CONSTRAINT `product_commande_ibfk_2` FOREIGN KEY (`id_product`) REFERENCES `product` (`id_product`) ON DELETE CASCADE
+  CONSTRAINT `product_commande_ibfk_2` FOREIGN KEY (`id_product`) REFERENCES `product` (`id_product`) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 

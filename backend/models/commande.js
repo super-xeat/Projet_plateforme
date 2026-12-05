@@ -24,7 +24,7 @@ export const supp_panier = async(connection,id_user) => {
 }
 
 
-const sql_recup_prod = `SELECT stock FROM product WHERE id_product = ?`
+const sql_recup_prod = `SELECT stock FROM product WHERE id_product = ? FOR UPDATE`
 
 export const recup_prod = async(connection, id_product) => {
     const [result] = await connection.query(sql_recup_prod, [id_product])

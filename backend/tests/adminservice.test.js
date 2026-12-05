@@ -99,3 +99,8 @@ test('change le statut de la bonne commande', async () => {
     await modify_commande_service('livré', 5)
     expect(modify_commande).toHaveBeenCalledWith('livré', 5)
 })
+
+test('refuse de supprimer un produit déjà commandé', async () => {
+    delete_product.mockRejectedValue({ code: 'ER_ROW_IS_REFERENCED_2' })
+    await expect(delete_product_service(8)).rejects.toMatchObject({ status: 409 })
+})

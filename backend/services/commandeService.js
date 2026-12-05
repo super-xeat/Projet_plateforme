@@ -14,6 +14,16 @@ import { commande,
      } from "../models/commande.js";
 import { db } from "../database/config.js";
 
+// Livraison offerte à partir de 50 €, sinon 4,90 € (même règle que le panier côté front)
+export const SEUIL_LIVRAISON_GRATUITE = 50
+export const FRAIS_LIVRAISON = 4.90
+
+export const calculer_montant_total = (listeProduct) => {
+    const sous_total = listeProduct.reduce((acc, product) => acc + product.quantity * product.prix_achat, 0)
+    const frais = sous_total >= SEUIL_LIVRAISON_GRATUITE ? 0 : FRAIS_LIVRAISON
+    return Math.round((sous_total + frais) * 100) / 100
+}
+
 
 export const CommandeService = async(connection, date, statut, montant_total, id_user, adresse_livraison) => {
     if (!date || !statut || !montant_total || !id_user || !adresse_livraison) {
@@ -68,11 +78,15 @@ export const passer_commande_service = async(id_user) => {
     try {
         await connection.beginTransaction()
 
-        let montant_total = listeProduct.reduce((acc, product)=> acc + product.quantity * product.prix_achat, 0)
+        const montant_total = calculer_montant_total(listeProduct)
         const id_commande = await CommandeService(connection, date, statut, montant_total, id_user, adresse_livraison)
 
         for (const product of listeProduct) {
             const stock = await recup_prod(connection, product.id_product)
+            if (stock < product.quantity) {
+                // le throw déclenche le rollback : aucune partie de la commande n'est enregistrée
+                throw {status: 400, 'message': `stock insuffisant pour le produit ${product.id_product}`}
+            }
             const newstock = stock - product.quantity
             await update_product_stock(connection,newstock, product.id_product)
 

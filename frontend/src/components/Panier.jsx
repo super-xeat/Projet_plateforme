@@ -132,6 +132,8 @@ export default function Panier() {
 
 
     let result = panier.reduce((somme, item)=> somme + Number((item.quantity * item.price).toFixed(2)), 0)
+    const fraisLivraison = result >= 50 ? 0 : 4.90
+    const totalTTC = result + fraisLivraison
     
     
     
@@ -185,14 +187,14 @@ export default function Panier() {
                             </div>
                             <div className="livraison">
                                 <p>livraison</p>
-                                <p>{result < 50 ? '4.90 euro': 'gratuite'}</p>
+                                <p>{fraisLivraison > 0 ? '4.90 euro': 'gratuite'}</p>
                             </div>
                         </div>
                         <hr />
                         <div className="formulaire3">
                             <div className="total">
                                 <p>Total TTC</p>
-                                <p>{result.toFixed(2)}</p>
+                                <p>{totalTTC.toFixed(2)}</p>
                             </div>
                             <div className="btn-commande">
                                 <button onClick={()=>createCommande()}>Passez commande</button>

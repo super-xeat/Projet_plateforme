@@ -14,7 +14,7 @@ import bcrypt from 'bcrypt'
 
 export const UserService_create = async(nom, prenom, email, mdp, adresse, pseudo) => {
  
-    const user_trouver = await find_user(nom, email)
+    const user_trouver = await find_user(email)
     if (user_trouver) {
         throw {status: 409, 'message': 'utilisateur déjà existant'}
         
@@ -34,12 +34,12 @@ export const Login_service = async(email, password) => {
     
     const user_result = await Login(email)
     
-    if (!user_result) {
+    // mysql2 renvoie un tableau : vide si l'e-mail est inconnu
+    if (!user_result || user_result.length === 0) {
         throw {status: 401, 'message': 'problème identifiant'}
     }
     
     const user = user_result[0]
-    console.log('user service : ', user)
     const mot_de_passe = await bcrypt.compare(password, user.mot_de_passe)
     if (!mot_de_passe) {
         throw {status: 401, 'message': 'erreur identifiant'}

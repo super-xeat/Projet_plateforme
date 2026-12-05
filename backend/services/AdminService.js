@@ -82,7 +82,15 @@ export const delete_product_service = async(id_product) => {
         throw {status: 400, 'message': 'il manque id_product'}
     }
 
-    await delete_product(id_product) 
+    try {
+        await delete_product(id_product)
+    } catch (error) {
+        // la clé étrangère product_commande -> product est en ON DELETE RESTRICT
+        if (error?.code === 'ER_ROW_IS_REFERENCED_2') {
+            throw {status: 409, 'message': 'produit déjà commandé : suppression impossible pour garder l’historique des ventes'}
+        }
+        throw error
+    }
 }
 
 

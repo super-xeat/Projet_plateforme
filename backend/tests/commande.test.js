@@ -60,7 +60,8 @@ test('crée la commande, baisse le stock et vide le panier', async () => {
     await passer_commande_service(1)
 
     expect(connection.beginTransaction).toHaveBeenCalled()
-    expect(commande).toHaveBeenCalledWith(connection, expect.any(Date), 'en cours', 21, 1, '12 rue des Lilas')
+    // 2 x 10,50 = 21 € : sous 50 €, la livraison (4,90 €) est ajoutée
+    expect(commande).toHaveBeenCalledWith(connection, expect.any(Date), 'en cours', 25.9, 1, '12 rue des Lilas')
     expect(update_product_stock).toHaveBeenCalledWith(connection, 6, 5)
     expect(commande_panier).toHaveBeenCalledWith(connection, 42, 5, 2, 10.5)
     expect(supp_panier).toHaveBeenCalledWith(connection, 1)
@@ -78,4 +79,21 @@ test('annule tout si une étape échoue', async () => {
     expect(connection.commit).not.toHaveBeenCalled()
     expect(supp_panier).not.toHaveBeenCalled()
     expect(connection.release).toHaveBeenCalled()
+})
+
+test('offre la livraison à partir de 50 €', async () => {
+    trouver_panierProduct.mockResolvedValue([{ id_product: 5, quantity: 5 }])
+    await passer_commande_service(1)
+    expect(commande).toHaveBeenCalledWith(connection, expect.any(Date), 'en cours', 52.5, 1, '12 rue des Lilas')
+})
+
+test('refuse la commande si le stock est insuffisant et annule tout', async () => {
+    recup_prod.mockResolvedValue(1)
+
+    await expect(passer_commande_service(1)).rejects.toMatchObject({ status: 400 })
+
+    expect(update_product_stock).not.toHaveBeenCalled()
+    expect(connection.rollback).toHaveBeenCalled()
+    expect(connection.commit).not.toHaveBeenCalled()
+    expect(supp_panier).not.toHaveBeenCalled()
 })

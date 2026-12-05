@@ -49,3 +49,8 @@ test('crée un jeton avec le bon mot de passe', async () => {
     expect(result.user).toEqual(user)
     expect(jwt.verify(result.token, 'cle_de_test')).toMatchObject({ id: 3, role: 'client' })
 })
+
+test('refuse un e-mail inconnu (tableau vide renvoyé par mysql2)', async () => {
+    Login.mockResolvedValue([])
+    await expect(Login_service('inconnu@mail.fr', 'motdepasse')).rejects.toMatchObject({ status: 401 })
+})
