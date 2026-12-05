@@ -6,20 +6,23 @@
 }
 
 /* Taille de texte fluide : toutes les tailles en rem du site en dépendent.
-   - jusqu'à ~1200px de large (mobile, tablette, petit portable) : 16px, inchangé
-   - puis grandit doucement avec la largeur de l'écran : ~17px en 1440px, ~18px en 1920px
-   - plafonnée à 19px sur les très grands écrans
+   - jusqu'à ~1230px de large (mobile, tablette, petit portable) : 16px, inchangé
+   - puis grandit avec la largeur de l'écran : ~17,4px en 1440px, ~20,5px en 1920px
+   - plafonnée à 24px sur les très grands écrans (2560px)
    En rem (et non en px), elle respecte la taille de police choisie dans le navigateur (accessibilité). */
 html {
-    font-size: clamp(1rem, 0.792rem + 0.278vw, 1.1875rem);
+    font-size: clamp(1rem, 0.5rem + 0.65vw, 1.5rem);
 }
 
 body {
     font-family: 'Rajdhani', 'Arial Narrow', sans-serif;
 }
 
+/* Par défaut, les navigateurs donnent une petite taille fixe (~13px) aux champs et boutons :
+   on leur fait suivre la taille du site. Ceux qui ont leur propre taille en rem la gardent. */
 button, input, select, textarea {
     font-family: inherit;
+    font-size: 100%;
 }
 
 h1, h2, h3 {

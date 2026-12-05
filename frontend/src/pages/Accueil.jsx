@@ -95,9 +95,9 @@ export default function Accueil() {
                 </div>
                 <div className="accueil-titre2">
                     <h1>TOUTES LES</h1>
-                    <h1>PIECE</h1>
+                    <h1>PIÈCES</h1>
                     <h1>DE VOTRE</h1>
-                    <h1>VEHICULE</h1>
+                    <h1>VÉHICULE</h1>
                 </div>
                 <div className="accueil-titre3">
                     <p>Des miliers de référence disponibles. Livraison express,

@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import './Register.css'
 
 export default function Register() {
@@ -12,6 +13,7 @@ export default function Register() {
         pseudo: ""
     })
     const [erreurEmail, setErreurEmail] = useState('')
+    const navigate = useNavigate()
 
     
     const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -26,21 +28,28 @@ export default function Register() {
         return ''
     }
 
-    async function inscription() {
+    async function inscription(donnees) {
 
         try {
             const response = await fetch(`/api/user/register`, {
                 method: 'POST',
                 headers: {'content-type': 'application/json'},
-                body: JSON.stringify(user)
+                body: JSON.stringify(donnees)
             })
-            
+
             if (response.ok) {
-                console.log('ok user créer')
+                alert('Votre compte a bien été créé. Vous pouvez maintenant vous connecter.')
+                navigate('/login')
+                return
             }
+
+            // 409 e-mail déjà utilisé, 400 champ manquant, 429 trop d'inscriptions : le serveur envoie le message
+            const data = await response.json().catch(() => ({}))
+            alert(data.message || "L'inscription a échoué, veuillez réessayer.")
 
         } catch (error) {
             console.log('erreur :', error)
+            alert('Le serveur est injoignable, veuillez réessayer plus tard.')
         }
     }
 
