@@ -5,11 +5,6 @@
     margin: 0;
 }
 
-/* Taille de texte fluide : toutes les tailles en rem du site en dépendent.
-   - jusqu'à ~1230px de large (mobile, tablette, petit portable) : 16px, inchangé
-   - puis grandit avec la largeur de l'écran : ~17,4px en 1440px, ~20,5px en 1920px
-   - plafonnée à 24px sur les très grands écrans (2560px)
-   En rem (et non en px), elle respecte la taille de police choisie dans le navigateur (accessibilité). */
 html {
     font-size: clamp(1rem, 0.5rem + 0.65vw, 1.5rem);
 }
@@ -18,8 +13,6 @@ body {
     font-family: 'Rajdhani', 'Arial Narrow', sans-serif;
 }
 
-/* Par défaut, les navigateurs donnent une petite taille fixe (~13px) aux champs et boutons :
-   on leur fait suivre la taille du site. Ceux qui ont leur propre taille en rem la gardent. */
 button, input, select, textarea {
     font-family: inherit;
     font-size: 100%;
@@ -27,4 +20,78 @@ button, input, select, textarea {
 
 h1, h2, h3 {
     font-family: 'Russo One', 'Arial Black', sans-serif;
+}
+
+:root {
+    --rouge-fond: #D11F2F;
+    --rouge-fond-survol: #B3121F;
+    --rouge-texte: #FF5C66;
+    --gris-texte: #B0B0B0;
+}
+
+:focus-visible {
+    outline: 3px solid #FFD166;
+    outline-offset: 2px;
+}
+
+.lien_evitement {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 1000;
+    padding: 0.75rem 1rem;
+    background: #FFFFFF;
+    color: #0D0D0D;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.lien_evitement:focus {
+    top: 1rem;
+}
+
+main:focus {
+    outline: none;
+}
+
+.visuellement_cache {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.champ {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    width: 100%;
+}
+
+.champ label {
+    color: aliceblue;
+    font-weight: 600;
+}
+
+.titre_formulaire {
+    color: aliceblue;
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+}
+
+.lien_formulaire {
+    color: aliceblue;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

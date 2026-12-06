@@ -53,7 +53,7 @@
     width: 50%;
     height: 100%;
     color: aliceblue;
-    background-color: red;
+    background-color: var(--rouge-fond);
     border-radius: 10px;
     border: none;
     font-size: 1rem;
@@ -129,4 +129,17 @@
     .nom_prenom input {
         width: 100%;
     }
+}
+
+.nom_prenom .champ {
+    width: 45%;
+}
+
+.nom_prenom .champ input {
+    width: 100%;
+}
+
+.mention_obligatoire {
+    color: var(--gris-texte);
+    margin-bottom: 1rem;
 }

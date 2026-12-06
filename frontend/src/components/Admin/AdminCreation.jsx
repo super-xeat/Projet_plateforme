@@ -185,15 +185,17 @@ export default function AdminCreation() {
                             onChange={(e) => setAnnees(e.target.value)} 
                             value={annees} 
                             type="text" 
+                            aria-label="Année à ajouter" 
                             placeholder="Ex: 2024" 
                         />
                         <button 
                             type="button" 
                             className="btn-icon" 
                             onClick={() => toggle('annees')}
-                            title="Voir la liste"
+                            aria-label="Afficher la liste des années"
+                            aria-expanded={!!ouvert.annees}
                         >
-                        {ouvert.annees ? <IoClose /> : <IoIosArrowDown />}
+                        {ouvert.annees ? <IoClose aria-hidden="true"/> : <IoIosArrowDown aria-hidden="true"/>}
                         </button>
                         <button type="submit" className="btn-submit">Ajouter l'année</button>
                     </div>
@@ -210,13 +212,15 @@ export default function AdminCreation() {
 
                 <form onSubmit={(e)=>handleSubmit(e, 'marque')}>
                     <div className="input-group">
-                        <input onChange={(e)=>setMarque(e.target.value)} value={marque} type="text" placeholder="ajouter une marque"/>
+                        <input onChange={(e)=>setMarque(e.target.value)} value={marque} type="text" aria-label="Marque à ajouter" placeholder="ajouter une marque"/>
                         <button 
                             type="button" 
                             className="btn-icon" 
                             onClick={() => toggle('marque')}
+                            aria-label="Afficher la liste des marques"
+                            aria-expanded={!!ouvert.marque}
                         >
-                            {ouvert.marque ? <IoClose /> : <IoIosArrowDown />}
+                            {ouvert.marque ? <IoClose aria-hidden="true"/> : <IoIosArrowDown aria-hidden="true"/>}
                         </button>
                         <button type="submit" className="btn-submit">Ajouter une marque</button>
 
@@ -234,8 +238,8 @@ export default function AdminCreation() {
 
                 <form onSubmit={handleModel}>
                     <div className="input-group">
-                        <input onChange={(e)=>setModel(e.target.value)} value={model} type="text" placeholder="ajouter un model"/>
-                        <select onChange={(e)=>setIdMarque(e.target.value)} value={idMarque} className="admin-select">
+                        <input onChange={(e)=>setModel(e.target.value)} value={model} type="text" aria-label="Modèle à ajouter" placeholder="ajouter un modèle"/>
+                        <select onChange={(e)=>setIdMarque(e.target.value)} value={idMarque} className="admin-select" aria-label="Marque du modèle">
                             {listeMarque?.map((marque)=> (
                                 <option value={marque.id_marque} key={marque.id_marque}>{marque.name}</option>
                             ))}
@@ -246,16 +250,16 @@ export default function AdminCreation() {
 
                 <form onSubmit={handleVehicule}>
                     <div className="input-group">
-                        <input onChange={(e)=>setNameVoiture(e.target.value)} type="text" value={nameVoiture} placeholder="Ex: 2.0 HDi 150ch"/>
+                        <input onChange={(e)=>setNameVoiture(e.target.value)} type="text" value={nameVoiture} aria-label="Motorisation" placeholder="Ex: 2.0 HDi 150ch"/>
 
-                        <select onChange={(e)=>setIdModel(e.target.value)} value={idModel} className="admin-select">
+                        <select onChange={(e)=>setIdModel(e.target.value)} value={idModel} className="admin-select" aria-label="Modèle du véhicule">
                             {listeModel.map((model)=> (
                                 <option key={model.id_model} value={model.id_model}>
                                     {model.marque_name} {model.model_name} 
                                 </option>
                             ))}
                         </select>
-                        <select onChange={(e)=>setIdAnnees(e.target.value)} value={idAnnees} className="admin-select">
+                        <select onChange={(e)=>setIdAnnees(e.target.value)} value={idAnnees} className="admin-select" aria-label="Année du véhicule">
                             {listeAnnees.map((annees)=>(
                                 <option value={annees.id_annees} key={annees.id_annees}>
                                     {annees.name}

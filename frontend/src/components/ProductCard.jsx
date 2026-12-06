@@ -46,7 +46,8 @@ export default function ProductCard() {
 
     return(
         <div className="Product_card">
-            <h2>Detail du produit</h2>
+            <title>{product.name ? `${product.name} · AutoPièce` : 'Détail du produit · AutoPièce'}</title>
+            <h1 className="titre_detail">Détail du produit</h1>
             <br />
             <hr />
             <br />
@@ -56,15 +57,15 @@ export default function ProductCard() {
                         <img src={product.image} alt={product.name} className="image_product"/>
                         <div className="container_product"> 
                             <h2 className="name">{product.name}</h2>
-                            <h1 className="price">{product.price} euro</h1>
+                            <p className="price">{product.price} €</p>
                              
-                            <h5>Plus que {product.stock} en stock</h5>
+                            <p className="stock_produit">Plus que {product.stock} en stock</p>
                             <div className="container_product">
                                 
                                 <div className="container_product2">
                                     <div className="stock_selector">
                                         <button aria-label="Diminuer la quantité" onClick={()=>setQuantite(quantite - 1)} disabled={quantite <= 0}>-</button>
-                                        <span>{quantite}</span>
+                                        <span aria-live="polite">{quantite}</span>
                                         <button aria-label="Augmenter la quantité" onClick={()=>setQuantite(quantite + 1)} disabled={quantite >= Number(product.stock)}>+</button>
                                     </div>
 
@@ -82,22 +83,9 @@ export default function ProductCard() {
             <br /><br /><br /><br />
 
             <div className="button_mode">
-                {mode === 'description' ? (
-                    <button onClick={()=>setMode('description')} style={{
-                        color: 'white'
-                    }}>Description</button>
-                ) : (
-                    <button onClick={()=>setMode('description')}>Description</button>
-                )}
-
-                {mode === 'info' ? (
-                    <button onClick={()=>setMode('info')} style={{
-                        color: 'white'
-                    }}>Info</button>
-                ) : (
-                    <button onClick={()=>setMode('info')}>Info</button>
-                )}
-                <button onClick={()=>setMode('livraison')}>Livraison</button>           
+                <button onClick={()=>setMode('description')} aria-pressed={mode === 'description'}>Description</button>
+                <button onClick={()=>setMode('info')} aria-pressed={mode === 'info'}>Info</button>
+                <button onClick={()=>setMode('livraison')} aria-pressed={mode === 'livraison'}>Livraison</button>
             </div>
 
             <br />
@@ -107,6 +95,12 @@ export default function ProductCard() {
                     {product.description}
                 </div> 
                 
+            )}
+
+            {mode === 'livraison' && (
+                <div className="info">
+                    <p>Livraison offerte dès 50 € d'achat, 4,90 € en dessous.</p>
+                </div>
             )}
 
             {mode === 'info' && (

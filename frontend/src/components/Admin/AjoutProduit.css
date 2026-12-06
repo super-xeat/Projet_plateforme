@@ -65,7 +65,7 @@
 }
 
 .ajout_prod_btn {
-    background-color: red;
+    background-color: var(--rouge-fond);
     padding: 1rem;
     border-radius: 10px;
     color: aliceblue;
@@ -75,7 +75,7 @@
 
 .ajout_prod_btn:hover {
     cursor: pointer;
-    background-color: rgb(245, 35, 35);
+    background-color: var(--rouge-fond-survol);
 }
 
 

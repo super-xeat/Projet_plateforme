@@ -87,6 +87,7 @@ export default function Accueil() {
 
     return(
         <div className="accueil">
+            <title>AutoPièce · Toutes les pièces de votre véhicule</title>
 
             <div className='accueil_page1'>
             <div className="accueil1">
@@ -94,10 +95,12 @@ export default function Accueil() {
                     <p>pièce d'origine & performance</p>
                 </div>
                 <div className="accueil-titre2">
-                    <h1>TOUTES LES</h1>
-                    <h1>PIÈCES</h1>
-                    <h1>DE VOTRE</h1>
-                    <h1>VÉHICULE</h1>
+                    <h1>
+                        <span>TOUTES LES</span>
+                        <span>PIÈCES</span>
+                        <span>DE VOTRE</span>
+                        <span>VÉHICULE</span>
+                    </h1>
                 </div>
                 <div className="accueil-titre3">
                     <p>Des miliers de référence disponibles. Livraison express,
@@ -105,27 +108,27 @@ export default function Accueil() {
                     </p>
                 </div>
                 <div className="accueil-bouton">
-                    <button className='accueil_btn1'>Parcourir le catalogue</button>
-                    <button className='accueil_btn2'>chercher par véhicule</button>
+                    <Link to={'/catalogue'} className='accueil_btn1'>Parcourir le catalogue</Link>
+                    <a href="#recherche_vehicule" className='accueil_btn2'>Chercher par véhicule</a>
                 </div>
             </div>
             <div className="accueil2">
                 
-                <form onSubmit={handleFormulaire} className='formulaire_accueil'>
-                    <div className="titre-form">
+                <form onSubmit={handleFormulaire} className='formulaire_accueil' id="recherche_vehicule" aria-labelledby="titre_recherche_vehicule">
+                    <h2 className="titre-form" id="titre_recherche_vehicule">
                         Trouver par véhicule
-                    </div>
-                    <label htmlFor="">marque</label> 
-                    <input placeholder='entrez la marque' onChange={(e)=>setMarque(e.target.value)} value={marque}/>
+                    </h2>
+                    <label htmlFor="accueil_marque">marque</label> 
+                    <input id="accueil_marque" placeholder='entrez la marque' onChange={(e)=>setMarque(e.target.value)} value={marque}/>
                     
-                    <label htmlFor="">model</label>
-                    <input placeholder='entrez le model' onChange={(e)=>setModel(e.target.value)} value={model}/>
+                    <label htmlFor="accueil_model">modèle</label>
+                    <input id="accueil_model" placeholder='entrez le modèle' onChange={(e)=>setModel(e.target.value)} value={model}/>
 
-                    <label htmlFor="">années</label>
-                    <input placeholder='entrez une année' onChange={(e)=>setAnnees(e.target.value)} value={annees}/>
+                    <label htmlFor="accueil_annees">année</label>
+                    <input id="accueil_annees" inputMode="numeric" placeholder='entrez une année' onChange={(e)=>setAnnees(e.target.value)} value={annees}/>
                     
-                    <label htmlFor="">motorisation</label>
-                    <input placeholder='entrez une motorisation' onChange={(e)=>setVehicule(e.target.value)} value={vehicule}/>
+                    <label htmlFor="accueil_motorisation">motorisation</label>
+                    <input id="accueil_motorisation" placeholder='entrez une motorisation' onChange={(e)=>setVehicule(e.target.value)} value={vehicule}/>
                         
 
                     <button type='submit'>Trouver les pièces compatibles</button>
@@ -136,9 +139,9 @@ export default function Accueil() {
             <hr />
             <div className="accueil3">
                 <div>
-                    <h1 className='accueil3_titre'>Categorie</h1>
-                    <Link to={'/catalogue/:id_catalogue'} className='link_accueil'>
-                    <FaLongArrowAltRight size={20}/>Voir tous</Link>
+                    <h2 className='accueil3_titre'>Catégories</h2>
+                    <Link to={'/catalogue'} className='link_accueil'>
+                    <FaLongArrowAltRight size={20} aria-hidden="true"/>Voir toutes les catégories</Link>
                 </div>
                 <div className='liste_categorie_accueil'>
                     {listeCategorie.map((categorie)=>(

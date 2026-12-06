@@ -1,6 +1,3 @@
-// Applique un script de migration sur la base en ligne (Aiven), sans rejouer tout database.sql.
-// Utilisation : cd backend && npm run migrer-bdd
-// puis colle la « Service URI » d'Aiven quand elle est demandée.
 import fs from 'node:fs'
 import readline from 'node:readline/promises'
 import mysql from 'mysql2/promise'
@@ -8,7 +5,6 @@ import { optionsConnexion } from './config.js'
 
 const fichier = new URL('./migrations/2026-12-05-proteger-historique-ventes.sql', import.meta.url)
 
-// Règle actuelle de la clé étrangère product_commande -> product (CASCADE avant, RESTRICT après)
 const sql_regle = `SELECT DELETE_RULE AS regle
                    FROM information_schema.REFERENTIAL_CONSTRAINTS
                    WHERE CONSTRAINT_SCHEMA = DATABASE()

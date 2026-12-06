@@ -1,6 +1,3 @@
-// Importe database.sql dans la base en ligne (Aiven).
-// Utilisation : cd backend && npm run importer-bdd
-// puis colle la « Service URI » d'Aiven quand elle est demandée.
 import fs from 'node:fs'
 import readline from 'node:readline/promises'
 import mysql from 'mysql2/promise'

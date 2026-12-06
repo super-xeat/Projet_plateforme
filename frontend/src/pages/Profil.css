@@ -1,6 +1,6 @@
 
 .profil_title1 {
-    color: red;
+    color: var(--rouge-texte);
     font-size: 1rem;
 }
 
@@ -31,7 +31,7 @@ span {
 .component_profil {
     background-color: rgb(24, 23, 23);
     height: 100vh;
-    color: grey;
+    color: var(--gris-texte);
     padding: 2rem;
 }
 
@@ -39,7 +39,7 @@ span {
     margin-right: 1rem;
     background: none;
     border: none;
-    color: grey;
+    color: var(--gris-texte);
     font-size: 1.25rem;
     margin-bottom: 1rem;
 }
@@ -59,7 +59,7 @@ hr {
 
 .formulaire_profil input {
     width: 50%;
-    color: rgb(114, 114, 114);
+    color: var(--gris-texte);
     margin-bottom: 1rem;
     height: 5vh;
     background-color: rgb(59, 59, 59);
@@ -69,7 +69,7 @@ hr {
 }
 
 .formulaire_profil button {
-    background-color: red;
+    background-color: var(--rouge-fond);
     font-size: 1rem;
     color: white;
     width: 30%;
@@ -95,7 +95,7 @@ hr {
 
 .formulaire_profil_admin input {
     width: 100%;
-    color: rgb(114, 114, 114);
+    color: var(--gris-texte);
     margin-bottom: 1rem;
     height: 5vh;
     background-color: rgb(59, 59, 59);
@@ -105,7 +105,7 @@ hr {
 }
 
 .formulaire_profil_admin button {
-    background-color: red;
+    background-color: var(--rouge-fond);
     font-size: 1rem;
     color: white;
     width: 30%;
@@ -116,7 +116,7 @@ hr {
 
 .btn_profil_selection button {
     background: none;
-    color: grey;
+    color: var(--gris-texte);
     font-size: 1rem;
     font-weight: 600;
     border: none;
@@ -228,7 +228,7 @@ hr {
 }
 
 .bull_stat h1 {
-    color: red;
+    color: var(--rouge-texte);
 }
 
 .pagination_stock {
@@ -324,4 +324,9 @@ hr {
     .commandefiltre_btn {
         margin-top: 1rem;
     }
+}
+.formulaire_profil label,
+.formulaire_profil_admin label {
+    margin-left: 0.5rem;
+    margin-bottom: 0.5rem;
 }

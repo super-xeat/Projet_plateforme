@@ -14,17 +14,17 @@ export default function Footer() {
     }, []) 
 
     return(
-        <div>
+        <footer>
             <div className='footer'>
                 <div className="footer1">
-                    <h1>AUTOPIECE</h1>
+                    <h2>AUTOPIECE</h2>
                     <p>Spécialiste pièces auto depuis 2008. Qualité garantie.</p>
                 </div>
                 <div className="footer2">
-                    <h1>CATALOGUE</h1>
+                    <h2>CATALOGUE</h2>
                     <ul>
                         {listeCategorie.map((cate)=> (
-                            <li>
+                            <li key={cate.id_categorie}>
                                 <Link to={`/catalogue/${cate.id_categorie}`} className='footer_catalogue'>
                                     {cate.name}
                                 </Link>
@@ -33,7 +33,7 @@ export default function Footer() {
                     </ul>
                 </div>
                 <div className="footer3">
-                    <h1>AIDE</h1>
+                    <h2>AIDE</h2>
                     <ul>
                         <li>Trouver ma pièce</li>
                         <li>Suivi commande</li>
@@ -42,7 +42,7 @@ export default function Footer() {
                     </ul>
                 </div>
                 <div className="footer4">
-                    <h1>SOCIETE</h1>
+                    <h2>SOCIETE</h2>
                     <ul>
                         <li>A propos</li>
                         <li>Recrutement</li>
@@ -51,14 +51,15 @@ export default function Footer() {
                     </ul>
                 </div>
                 <div className="footer5">
-                    <h1>NEWLETTERS</h1>
-                    <input placeholder='email'/>
+                    <h2>NEWSLETTER</h2>
+                    <label htmlFor="newsletter_email" className="visuellement_cache">Adresse e-mail pour la newsletter</label>
+                    <input id="newsletter_email" type="email" autoComplete="email" placeholder='email'/>
                 </div>               
             </div>
             
             <div className="footer6">
-                <h5>Autopiece SAS</h5>
+                <p>Autopiece SAS</p>
             </div>
-        </div>
+        </footer>
     )
 }

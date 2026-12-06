@@ -74,8 +74,6 @@ export const Ajout_produit_service = async(name, description, price, image, id_c
 } 
 
 
-
-
 export const delete_product_service = async(id_product) => {
 
     if (!id_product) {
@@ -85,7 +83,6 @@ export const delete_product_service = async(id_product) => {
     try {
         await delete_product(id_product)
     } catch (error) {
-        // la clé étrangère product_commande -> product est en ON DELETE RESTRICT
         if (error?.code === 'ER_ROW_IS_REFERENCED_2') {
             throw {status: 409, 'message': 'produit déjà commandé : suppression impossible pour garder l’historique des ventes'}
         }

@@ -139,15 +139,16 @@ export default function Panier() {
     
     return(
         <div className="panier">
+            <title>Mon panier · AutoPièce</title>
             <div className="conteneur_panier">
                 <div className="panier0">
                     <div className="conteneur_titre">
                         <h1 className="titre">Mon Panier</h1>
-                        <h2 className="nb_article"> {panier.length} articles</h2>
+                        <p className="nb_article"> {panier.length} articles</p>
                     </div>
                     <button className="btn_delete_all" onClick={()=>deleteAll(panier[0].id_panier)}>
                         <p style={{paddingRight: '0.5rem', fontWeight: '600'}}>vider le panier</p>
-                        <FaTrashAlt size={20}/>
+                        <FaTrashAlt size={20} aria-hidden="true"/>
                     </button>
                 </div>
 
@@ -162,39 +163,39 @@ export default function Panier() {
                                         <Link to={`/product_card/${item.id_product}`} className="lien_product">{item.name}</Link>
                                         <div className="btn_button">
                                             <div className="panier_button">
-                                                <button className="btn1" onClick={()=>decremente(item.id_product, item.quantity)}>-</button>
-                                                <p className="stock">{item.quantity}</p>
-                                                <button className="btn2" onClick={()=>incremente(item.id_product, item.quantity)}>+</button>
+                                                <button className="btn1" onClick={()=>decremente(item.id_product, item.quantity)} aria-label={`Diminuer la quantité de ${item.name}`}>-</button>
+                                                <p className="stock" aria-live="polite">{item.quantity}</p>
+                                                <button className="btn2" onClick={()=>incremente(item.id_product, item.quantity)} aria-label={`Augmenter la quantité de ${item.name}`}>+</button>
                                             </div>
-                                            <button className="trash_btn" onClick={()=>deleteProduct(item.id_product, item.id_panier)}>
-                                                <FaTrashAlt size={20}/>
+                                            <button className="trash_btn" onClick={()=>deleteProduct(item.id_product, item.id_panier)} aria-label={`Retirer ${item.name} du panier`}>
+                                                <FaTrashAlt size={20} aria-hidden="true"/>
                                             </button>
                                         </div>
                                     </div>
                                     
                                 </div>
-                                <div>{item.price}</div>
+                                <p>{item.price} €</p>
                             </div>
                         ))}
                     </div>
                     <div className="formulaire">
-                        <h1 className="form_titre">recapitulatif</h1>
+                        <h2 className="form_titre">Récapitulatif</h2>
                         <hr />
                         <div className="formulaire2">
                             <div className="sous-total">
                                 <p>sous-total</p>
-                                <p>{result.toFixed(2)}</p>
+                                <p>{result.toFixed(2)} €</p>
                             </div>
                             <div className="livraison">
                                 <p>livraison</p>
-                                <p>{fraisLivraison > 0 ? '4.90 euro': 'gratuite'}</p>
+                                <p>{fraisLivraison > 0 ? '4,90 €': 'gratuite'}</p>
                             </div>
                         </div>
                         <hr />
                         <div className="formulaire3">
                             <div className="total">
                                 <p>Total TTC</p>
-                                <p>{totalTTC.toFixed(2)}</p>
+                                <p>{totalTTC.toFixed(2)} €</p>
                             </div>
                             <div className="btn-commande">
                                 <button onClick={()=>createCommande()}>Passez commande</button>

@@ -13,7 +13,8 @@
     margin: 0 auto;
 }
 
-h5 {
+.stock_produit {
+    font-weight: 700;
     color: yellow;
 }
 .image_product {
@@ -88,14 +89,14 @@ h5 {
     padding: 0.8rem 1.5rem;
     border: none;
     border-radius: 8px;
-    background-color: #e63946;
+    background-color: var(--rouge-fond);
     color: white;
     font-weight: 600;
     cursor: pointer;
 }
 
 .btn_panier:hover:not(:disabled) {
-    background-color: #c9303d;
+    background-color: var(--rouge-fond-survol);
 }
 
 .btn_panier:disabled {
@@ -129,7 +130,7 @@ h5 {
     font-weight: 600;
     background: none;
     border: none;
-    color: gray;
+    color: var(--gris-texte);
 }
 
 
@@ -205,4 +206,12 @@ h5 {
         padding: 0.5rem 0.75rem;
         font-size: 0.9rem;
     }
+}
+
+.titre_detail {
+    font-size: 1.5rem;
+}
+
+.button_mode button[aria-pressed="true"] {
+    color: white;
 }

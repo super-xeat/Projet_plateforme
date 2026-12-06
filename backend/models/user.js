@@ -11,7 +11,6 @@ export const create_user = async(nom, prenom, email, mot_de_passe, adresse, role
 
 const find_user_sql = `SELECT id_user FROM user WHERE email = ?`
 
-// Un compte est unique par e-mail (deux clients peuvent porter le même nom)
 export const find_user = async(email) => {
     const [rows] = await db.query(find_user_sql, [email])
     return rows.length > 0 ? rows[0].id_user : null

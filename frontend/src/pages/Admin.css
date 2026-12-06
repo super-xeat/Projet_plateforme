@@ -30,7 +30,7 @@ body {
 
 .sidebar2 h1 {
     font-size: 2rem;
-    color: red;
+    color: var(--rouge-texte);
 }
 
 .sidebar2 p {
@@ -52,7 +52,7 @@ body {
 .navbar_admin h3 {
     font-size: 0.75rem;
     font-weight: 100;
-    color: grey;
+    color: var(--gris-texte);
 }
 
 
@@ -68,7 +68,7 @@ body {
     font-size: 1rem;
     background: none;
     border: none;
-    color: gray;
+    color: var(--gris-texte);
     display: flex;
     align-items: center;
 }
@@ -78,7 +78,7 @@ body {
     background: none;
     height: 10vh;
     font-size: 1.125rem;
-    color: grey;
+    color: var(--gris-texte);
     border-bottom: none;
     border-left: none;
     border-right: none;
@@ -90,7 +90,7 @@ body {
 }
 
 .retour_site {
-    color: grey;
+    color: var(--gris-texte);
     text-decoration: none;
     font-size: 1rem;
 }
@@ -120,7 +120,6 @@ body {
 .navbar_admin h3 {
     margin: 0; 
 }
-
 
 
 @media (max-width: 768px) {
@@ -158,4 +157,14 @@ body {
         padding-top: 10vh; 
         overflow-x: hidden;
     }
+}
+a.btn {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+button.menu-burger {
+    background: none;
+    border: none;
 }

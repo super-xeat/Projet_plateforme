@@ -72,6 +72,7 @@ export default function AdminCommande() {
                             <td>
                                 <select
                                     className='select_commande'
+                                    aria-label={`Statut de la commande ${c.id_commande}`}
                                     value={c.statut}
                                     onChange={(e) => modifyCommande(e.target.value, c.id_commande)}
                                 >

@@ -20,12 +20,21 @@ export default function Login() {
 
     return(
         <div className="login">
+            <title>Connexion · AutoPièce</title>
             <form onSubmit={handleSubmit} className="formulaire_login">
-                <input onChange={(e)=>setEmail(e.target.value)} type="text" value={email} placeholder="email"/>
-                <input onChange={(e)=>setPassword(e.target.value)} type="password" value={password} placeholder="password"/>
-                <button type="submit">envoyer</button>
-                <p>Si vous n'avez pas de compte cliquez <Link to={'/register'} 
-                    style={{color:'grey'}}>ici</Link></p>
+                <h1 className="titre_formulaire">Connexion</h1>
+                <div className="champ">
+                    <label htmlFor="login_email">Adresse e-mail</label>
+                    <input id="login_email" onChange={(e)=>setEmail(e.target.value)} type="email" value={email}
+                        placeholder="nom@domaine.fr" autoComplete="email" required/>
+                </div>
+                <div className="champ">
+                    <label htmlFor="login_password">Mot de passe</label>
+                    <input id="login_password" onChange={(e)=>setPassword(e.target.value)} type="password" value={password}
+                        autoComplete="current-password" required/>
+                </div>
+                <button type="submit">Se connecter</button>
+                <p>Pas encore de compte ? <Link to={'/register'} className="lien_formulaire">Créer un compte</Link></p>
             </form>
 
             

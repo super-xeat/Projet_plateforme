@@ -34,7 +34,6 @@ export const Login_service = async(email, password) => {
     
     const user_result = await Login(email)
     
-    // mysql2 renvoie un tableau : vide si l'e-mail est inconnu
     if (!user_result || user_result.length === 0) {
         throw {status: 401, 'message': 'problème identifiant'}
     }

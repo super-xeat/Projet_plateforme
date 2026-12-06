@@ -13,13 +13,15 @@ import Panier from './components/Panier';
 import './app.css'
 
 
-
 function Main() {
   return(
-    <div>
+    <>
+      <a href="#contenu" className="lien_evitement">Aller au contenu</a>
       <Navbar/>
-      <Outlet/>
-    </div>
+      <main id="contenu" tabIndex={-1}>
+        <Outlet/>
+      </main>
+    </>
   )
 }
 

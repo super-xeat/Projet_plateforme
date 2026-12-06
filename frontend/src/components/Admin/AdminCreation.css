@@ -36,7 +36,7 @@
 }
 
 .button1 {
-    background-color: red;
+    background-color: var(--rouge-fond);
     color: white;
     border: none;
     padding: 0.75rem 1.25rem;
@@ -83,7 +83,7 @@
 }
 
 .btn-submit {
-  background-color: red;
+  background-color: var(--rouge-fond);
   color: white;
   border-radius: 6px;
   font-weight: 500;
@@ -118,7 +118,7 @@
   border-bottom: 1px solid #f1f5f9;
   font-size: 0.85rem;
   background-color: rgb(31, 31, 31);
-  color: grey;
+  color: var(--gris-texte);
 }
 
 

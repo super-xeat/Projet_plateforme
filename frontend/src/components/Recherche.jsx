@@ -19,10 +19,10 @@ export default function Recherche() {
     return (
         <div className='recherche'>
             
-            <form onSubmit={handleSubmit} className='form_recherche'>
-                <input type="text" placeholder='rechercher' onChange={(e)=>setRecherche(e.target.value)}/>
-                <button type='submit' className='navbar_recherche'>
-                    <FaSearch size={20} color='white'/>
+            <form onSubmit={handleSubmit} className='form_recherche' role="search">
+                <input type="search" placeholder='rechercher' aria-label="Rechercher une pièce" onChange={(e)=>setRecherche(e.target.value)}/>
+                <button type='submit' className='navbar_recherche' aria-label="Lancer la recherche">
+                    <FaSearch size={20} color='white' aria-hidden="true"/>
                 </button>
             </form>
     

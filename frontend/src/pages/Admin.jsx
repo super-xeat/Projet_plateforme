@@ -20,6 +20,7 @@ export default function Admin() {
 
     return (
         <div className="admin">
+            <title>Administration · AutoPièce</title>
             <div className={`sidebar ${menuOpen ? 'active' : ''}`}>
                 <div className="sidebar2">
                     <h1><strong>Auto</strong>piece</h1>
@@ -47,16 +48,14 @@ export default function Admin() {
                     </div>
                 </div>
 
-                <button className="btn">
-                    <Link to={'/'} className="retour_site">retour au site</Link>
-                </button>
+                <Link to={'/'} className="btn retour_site">retour au site</Link>
             </div>
              
             <div className="navbar_admin">
-                <AiOutlineMenu 
-                    className="menu-burger" 
-                    onClick={() => setMenuOpen(!menuOpen)} 
-                />
+                <button className="menu-burger" onClick={() => setMenuOpen(!menuOpen)}
+                    aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={menuOpen}>
+                    <AiOutlineMenu aria-hidden="true"/>
+                </button>
                 <h3>Admin/ {actifPage}</h3>
             </div>
 

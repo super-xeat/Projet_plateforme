@@ -92,12 +92,12 @@ export default function AdminSite() {
     return(
         <div className="product_admin_site">
                 <div className="btn_admin">
-                    <button onClick={()=>setMode('product')} style={{
-                            color: mode === 'product' ? 'white' : 'grey'
+                    <button onClick={()=>setMode('product')} aria-pressed={mode === 'product'} style={{
+                            color: mode === 'product' ? 'white' : '#B0B0B0'
                         }}>Produits</button>
 
-                    <button onClick={()=>setMode('user')} style={{
-                            color: mode === 'user' ? 'white' : 'grey'
+                    <button onClick={()=>setMode('user')} aria-pressed={mode === 'user'} style={{
+                            color: mode === 'user' ? 'white' : '#B0B0B0'
                         }}>User</button>
                 </div>
                 {mode === 'product' && (
@@ -144,8 +144,8 @@ export default function AdminSite() {
                                             <td>{product?.stock}</td>                                                                                          
                                             <td>
                                                 <div className="trash">
-                                                    <button onClick={()=>deleteProduct(Number(product.id_product))}>
-                                                        <FaTrashAlt size={20}/>
+                                                    <button onClick={()=>deleteProduct(Number(product.id_product))} aria-label={`Supprimer ${product.name}`}>
+                                                        <FaTrashAlt size={20} aria-hidden="true"/>
                                                     </button>
                                                 </div>
                                             </td>
@@ -159,14 +159,14 @@ export default function AdminSite() {
                                             <div className="pagination">
                                                 <button onClick={()=>
                                                     setPage(page - 1)                           
-                                                    }>
-                                                    <VscChevronLeftCompact size={20}/>
+                                                    } disabled={page <= 1} aria-label="Page précédente">
+                                                    <VscChevronLeftCompact size={20} aria-hidden="true"/>
                                                 </button>
                                                 <h2>page {page} </h2>
                                                 <button onClick={()=>
                                                     setPage(page + 1)                                  
-                                                    }>
-                                                    <VscChevronRightCompact size={20}/>
+                                                    } aria-label="Page suivante">
+                                                    <VscChevronRightCompact size={20} aria-hidden="true"/>
                                                 </button>
                                             </div>
                                         </td>
@@ -207,8 +207,8 @@ export default function AdminSite() {
                                         <td>{user.adresse}</td>
                                         <td>{user.email}</td>
                                         <td>
-                                            <button>
-                                                <FaTrashAlt size={26}/>
+                                            <button aria-label={`Supprimer l'utilisateur ${user.pseudo}`}>
+                                                <FaTrashAlt size={26} aria-hidden="true"/>
                                             </button>
                                         </td>
                                     </tr>

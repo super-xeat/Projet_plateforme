@@ -14,7 +14,6 @@ import { commande,
      } from "../models/commande.js";
 import { db } from "../database/config.js";
 
-// Livraison offerte à partir de 50 €, sinon 4,90 € (même règle que le panier côté front)
 export const SEUIL_LIVRAISON_GRATUITE = 50
 export const FRAIS_LIVRAISON = 4.90
 
@@ -84,7 +83,6 @@ export const passer_commande_service = async(id_user) => {
         for (const product of listeProduct) {
             const stock = await recup_prod(connection, product.id_product)
             if (stock < product.quantity) {
-                // le throw déclenche le rollback : aucune partie de la commande n'est enregistrée
                 throw {status: 400, 'message': `stock insuffisant pour le produit ${product.id_product}`}
             }
             const newstock = stock - product.quantity

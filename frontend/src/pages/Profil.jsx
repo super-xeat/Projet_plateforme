@@ -203,31 +203,32 @@ export default function Profil({onMode}) {
             {onMode === 'client' && (
                 <div className="component_profil">
                 <div className="component_client">
-                    <h3 className="profil_title1">---- Mon compte</h3>
+                    <title>Mon compte · AutoPièce</title>
+                    <h1 className="profil_title1">Mon compte</h1>
                     <h3 className="profil_title2">{userProfil.pseudo ?? profil?.pseudo}</h3>
                     <p className="profil_title3">{userProfil.email ?? profil?.email}</p>
                     <button onClick={async () => { await logout(); navigate('/') }}>
                         Se déconnecter
                     </button>
                     <div className="client_profil">
-                        <button onClick={()=>{setMode('profil'), setOuvert(null), setIdOrder(null)}}>profil</button>
-                        <button onClick={()=>{setMode('commande passé'), setOuvert(null), setIdOrder(null)}}>commande passé</button>
-                        <button onClick={()=>{setMode('en cours'), setOuvert(null), setIdOrder(null)}}>commande en cours</button>
+                        <button onClick={()=>{setMode('profil'), setOuvert(null), setIdOrder(null)}} aria-pressed={mode === 'profil'}>profil</button>
+                        <button onClick={()=>{setMode('commande passé'), setOuvert(null), setIdOrder(null)}} aria-pressed={mode === 'commande passé'}>commandes passées</button>
+                        <button onClick={()=>{setMode('en cours'), setOuvert(null), setIdOrder(null)}} aria-pressed={mode === 'en cours'}>commandes en cours</button>
                         <div className="barre_profil"></div>
                         {mode === 'profil' && (
                             <div className="profil_client">
                                 
                                 <form onSubmit={handleSubmit} className="formulaire_profil">
-                                    <span>nom</span>
-                                    <input onChange={handleChange} value={user.nom ?? userProfil.nom ?? ''} name="nom" type="text"/>
-                                    <span>prénom</span>
-                                    <input onChange={handleChange} value={user.prenom ?? userProfil.prenom ?? ''} name="prenom" type="text"/>
-                                    <span>email</span>
-                                    <input onChange={handleChange} value={user.email ?? userProfil.email ?? ''} name="email" type="text"/>
-                                    <span>adresse</span>
-                                    <input onChange={handleChange} value={user.adresse ?? userProfil.adresse ?? ''} name="adresse" type="text"/>
-                                    <span>pseudo</span>
-                                    <input onChange={handleChange} value={user.pseudo ?? userProfil.pseudo ?? ''} name="pseudo" type="text" />
+                                    <label htmlFor="client_nom">nom</label>
+                                    <input id="client_nom" autoComplete="family-name" onChange={handleChange} value={user.nom ?? userProfil.nom ?? ''} name="nom" type="text"/>
+                                    <label htmlFor="client_prenom">prénom</label>
+                                    <input id="client_prenom" autoComplete="given-name" onChange={handleChange} value={user.prenom ?? userProfil.prenom ?? ''} name="prenom" type="text"/>
+                                    <label htmlFor="client_email">email</label>
+                                    <input id="client_email" autoComplete="email" onChange={handleChange} value={user.email ?? userProfil.email ?? ''} name="email" type="email"/>
+                                    <label htmlFor="client_adresse">adresse</label>
+                                    <input id="client_adresse" autoComplete="street-address" onChange={handleChange} value={user.adresse ?? userProfil.adresse ?? ''} name="adresse" type="text"/>
+                                    <label htmlFor="client_pseudo">pseudo</label>
+                                    <input id="client_pseudo" autoComplete="nickname" onChange={handleChange} value={user.pseudo ?? userProfil.pseudo ?? ''} name="pseudo" type="text" />
                                     <button type="submit">Enregistrer les modifications</button>
                                 </form>
                             </div>
@@ -279,7 +280,7 @@ export default function Profil({onMode}) {
                                                 <p className="commandefiltre_price">{prod.price}e</p>
                                             </div>
                                         ))}
-                                        <button onClick={()=>{setIdOrder(null), setOuvert(null)}} className="commandefiltre_btn">fermé</button>
+                                        <button onClick={()=>{setIdOrder(null), setOuvert(null)}} className="commandefiltre_btn">Fermer</button>
                                     </div>
                                 )}
                                 
@@ -333,7 +334,7 @@ export default function Profil({onMode}) {
                                                 <p className="commandefiltre_price">{prod.price}e</p>
                                             </div>
                                         ))}
-                                        <button onClick={()=>{setIdOrder(null), setOuvert(null)}} className="commandefiltre_btn">fermé</button>
+                                        <button onClick={()=>{setIdOrder(null), setOuvert(null)}} className="commandefiltre_btn">Fermer</button>
                                     </div>
                                 )}
                                 
@@ -352,11 +353,11 @@ export default function Profil({onMode}) {
                         Se déconnecter
                     </button>
                     <div className="btn_profil_selection">
-                        <button onClick={()=>setModeAdmin('profil_admin')} style={{
-                            color : modeAdmin === 'profil_admin' ? 'white' : 'grey'
+                        <button onClick={()=>setModeAdmin('profil_admin')} aria-pressed={modeAdmin === 'profil_admin'} style={{
+                            color : modeAdmin === 'profil_admin' ? 'white' : '#B0B0B0'
                         }}>Profil</button>
-                        <button onClick={()=>setModeAdmin('statistique')} style={{
-                            color : modeAdmin === 'statistique' ? 'white' : 'grey'
+                        <button onClick={()=>setModeAdmin('statistique')} aria-pressed={modeAdmin === 'statistique'} style={{
+                            color : modeAdmin === 'statistique' ? 'white' : '#B0B0B0'
                         }}>Statistique</button>                   
                     </div>
 
@@ -364,14 +365,14 @@ export default function Profil({onMode}) {
                         
                         <form onSubmit={handleSubmit} className="formulaire_profil_admin">
                             <br /><br />
-                            <span>nom</span>
-                            <input onChange={handleChange} value={user.nom ?? userProfil.nom ?? ''} name="nom" type="text"/>
-                            <span>prénom</span>
-                            <input onChange={handleChange} value={user.prenom ?? userProfil.prenom ?? ''} name="prenom" type="text"/>
-                            <span>email</span>
-                            <input onChange={handleChange} value={user.email ?? userProfil.email ?? ''} name="email" type="text"/>
-                            <span>pseudo</span>
-                            <input onChange={handleChange} value={user.pseudo ?? userProfil.pseudo ?? ''} name="pseudo" type="text" />
+                            <label htmlFor="admin_nom">nom</label>
+                            <input id="admin_nom" autoComplete="family-name" onChange={handleChange} value={user.nom ?? userProfil.nom ?? ''} name="nom" type="text"/>
+                            <label htmlFor="admin_prenom">prénom</label>
+                            <input id="admin_prenom" autoComplete="given-name" onChange={handleChange} value={user.prenom ?? userProfil.prenom ?? ''} name="prenom" type="text"/>
+                            <label htmlFor="admin_email">email</label>
+                            <input id="admin_email" autoComplete="email" onChange={handleChange} value={user.email ?? userProfil.email ?? ''} name="email" type="email"/>
+                            <label htmlFor="admin_pseudo">pseudo</label>
+                            <input id="admin_pseudo" autoComplete="nickname" onChange={handleChange} value={user.pseudo ?? userProfil.pseudo ?? ''} name="pseudo" type="text" />
                             <button type="submit">Enregistrer les modifications</button>
                         </form>
                     )} 
@@ -425,14 +426,14 @@ export default function Profil({onMode}) {
                                         <tr>
                                             <td>
                                                 <div className="pagination_stock">
-                                                    <button disabled={page <= 1} onClick={() => setSearchParams({ page: page - 1 })} className="btn_stats">
-                                                        <VscChevronLeftCompact color="white" size={20}/>
+                                                    <button disabled={page <= 1} onClick={() => setSearchParams({ page: page - 1 })} className="btn_stats" aria-label="Page précédente">
+                                                        <VscChevronLeftCompact color="white" size={20} aria-hidden="true"/>
                                                     </button>
                                                     <div className="stat_page">
                                                         <p>page : {page} sur {stock}</p>
                                                     </div>
-                                                    <button disabled={page >= stock} onClick={() => setSearchParams({ page: page + 1 })} className="btn_stats">
-                                                        <VscChevronRightCompact color="white" size={20}/>
+                                                    <button disabled={page >= stock} onClick={() => setSearchParams({ page: page + 1 })} className="btn_stats" aria-label="Page suivante">
+                                                        <VscChevronRightCompact color="white" size={20} aria-hidden="true"/>
                                                     </button>
                                                 </div>
                                             </td>

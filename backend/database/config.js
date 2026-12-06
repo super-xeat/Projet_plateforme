@@ -1,14 +1,11 @@
 import mysql from 'mysql2/promise'
 
-// En ligne (Render) : une seule variable DATABASE_URL, la « Service URI » copiée depuis Aiven.
-// En local (Docker) : les variables DB_HOST, DB_USER... du fichier .env.
 export function optionsConnexion(url = process.env.DATABASE_URL) {
     if (url) {
         const uri = new URL(url)
-        uri.search = ''   // retire "?ssl-mode=REQUIRED", que mysql2 ne comprend pas
+        uri.search = ''
         return {
             uri: uri.toString(),
-            // Aiven impose une connexion chiffrée
             ssl: { rejectUnauthorized: false }
         }
     }

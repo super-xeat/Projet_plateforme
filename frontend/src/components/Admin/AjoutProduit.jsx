@@ -75,20 +75,20 @@ export default function AjoutProduit({onButton}) {
     return(
             <div className="conteneur">
                 <div className="conteneur_button">
-                    <button onClick={()=>onButton(false)}>
-                        <RiCloseLargeFill size={20}/>
+                    <button onClick={()=>onButton(false)} aria-label="Fermer le formulaire d'ajout">
+                        <RiCloseLargeFill size={20} aria-hidden="true"/>
                     </button>
                 </div>
                 <form onSubmit={handleSubmit} className="formulaire_ajout_produit">
                     
-                    <input onChange={(e)=>setNameProduct(e.target.value)} value={nameProduct} type="text" placeholder="nom du produit"/>
-                    <input onChange={(e)=>setDescription(e.target.value)} value={description} type="text" placeholder="description"/>
-                    <input onChange={(e)=>setPrice(e.target.value)} value={price} type="number" placeholder="prix"/>
+                    <input onChange={(e)=>setNameProduct(e.target.value)} value={nameProduct} type="text" aria-label="Nom du produit" placeholder="nom du produit"/>
+                    <input onChange={(e)=>setDescription(e.target.value)} value={description} type="text" aria-label="Description" placeholder="description"/>
+                    <input onChange={(e)=>setPrice(e.target.value)} value={price} type="number" step="0.01" aria-label="Prix en euros" placeholder="prix"/>
                      
-                    <input onChange={(e)=>setImage(e.target.value)} value={image} type="text" placeholder="copiez une URL"/>
-                    <input onChange={(e)=>setStock(e.target.value)} value={stock} type="number" placeholder="ajouter la quantité disponible"/>
+                    <input onChange={(e)=>setImage(e.target.value)} value={image} type="url" aria-label="URL de l'image" placeholder="copiez une URL"/>
+                    <input onChange={(e)=>setStock(e.target.value)} value={stock} type="number" aria-label="Quantité en stock" placeholder="ajouter la quantité disponible"/>
 
-                    <select onChange={(e)=>setProductCateId(e.target.value)} value={productCateId}>
+                    <select onChange={(e)=>setProductCateId(e.target.value)} value={productCateId} aria-label="Catégorie">
                         {listeCategorie.map((categorie)=> (
                             <option key={categorie.id_categorie} value={categorie.id_categorie}>
                                 {categorie.name}
@@ -100,7 +100,7 @@ export default function AjoutProduit({onButton}) {
                         <p key={index}>{car}</p>
                     ))}
 
-                    <select onChange={(e)=>remplissage(e.target.value)} value={productId}>
+                    <select onChange={(e)=>remplissage(e.target.value)} value={productId} aria-label="Véhicule compatible">
                         {listeVehicule.map((vehicule)=>(
                             <option key={vehicule.id_vehicule} value={vehicule.id_vehicule}>
                                 {vehicule.name}

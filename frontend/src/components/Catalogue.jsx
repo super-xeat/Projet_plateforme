@@ -20,6 +20,7 @@ export default function Catalogue() {
     const page = parseInt(queryParams.get('page')) || 1
 
     const {id_categorie} = useParams()
+    const nbPages = Math.max(1, Math.ceil(totalPage / 8))
     const navigate = useNavigate()
 
     async function obtenirProduct(id_categorie, page, recherche) {
@@ -65,15 +66,16 @@ export default function Catalogue() {
 
     return(
         <div className="catalogue">
-            <h1 className="piece">Toute les pièces</h1>
+            <title>Catalogue · AutoPièce</title>
+            <h1 className="piece">Toutes les pièces</h1>
             <div className="recherche_catalogue">
-                <form onSubmit={(e)=>e.preventDefault()} className="recherche_formulaire">
-                    <input onChange={(e)=>{
+                <form onSubmit={(e)=>e.preventDefault()} className="recherche_formulaire" role="search">
+                    <input aria-label="Rechercher dans le catalogue" onChange={(e)=>{
                         setQueryParams({ valeur: e.target.value, page: 1 })
                         
-                    }} value={recherche} type="text" placeholder="Rechercher dans le catalogue"/>
+                    }} value={recherche} type="search" placeholder="Rechercher dans le catalogue"/>
                     <div className="search_btn">
-                        <FaSearch color="grey"/>
+                        <FaSearch color="grey" aria-hidden="true"/>
                     </div>
                     
                 </form>
@@ -82,21 +84,21 @@ export default function Catalogue() {
             <div className="categorie_catalogue">
                 <button onClick={()=>{
                     navigate(`/catalogue`)
-                    }} className="tous">Tous</button>
+                    }} className="tous" aria-pressed={!id_categorie}>Tous</button>
                 {listeCategorie.map((categorie)=> (
                     <div className="categorie_card" key={categorie.id_categorie}>
                         
                         <button onClick={()=>{
                                 navigate(`/catalogue/${categorie.id_categorie}`)
                                                      
-                                }}>
+                                }} aria-pressed={Number(id_categorie) === categorie.id_categorie}>
                             {categorie.name}
                         </button>
                     </div>
                 ))}
             </div>
 
-            <h1 className="resultat">résultats : {listeProduct.length} sur {totalPage}</h1>
+            <p className="resultat" role="status">résultats : {listeProduct.length} sur {totalPage}</p>
  
             
                 <div className="listeproduct">
@@ -112,23 +114,26 @@ export default function Catalogue() {
                                 </div>
                             </Link> 
                             <div className="panier_btn">
-                                <h2>{product.price} €</h2>
-                                <button onClick={()=> profil ? ajouterPanier(product.id_product, 1, profil.id) : navigate('/login')} className="btn_ajouter">+ Panier</button>
+                                <p className="prix_card">{product.price} €</p>
+                                <button onClick={()=> profil ? ajouterPanier(product.id_product, 1, profil.id) : navigate('/login')} className="btn_ajouter"
+                                    aria-label={`Ajouter ${product.name} au panier`}>+ Panier</button>
                             </div> 
                         </div>
                     ))}
                      
                 </div>
             
-            <div className="btn_pagination">
-                <button onClick={()=>setQueryParams({valeur: recherche, page: page - 1})} className="diminu">
-                    <VscChevronLeftCompact size={20}/>
+            <nav className="btn_pagination" aria-label="Pagination">
+                <button onClick={()=>setQueryParams({valeur: recherche, page: page - 1})} className="diminu"
+                    disabled={page <= 1} aria-label="Page précédente">
+                    <VscChevronLeftCompact size={20} aria-hidden="true"/>
                 </button>
-                <h2>page : {page}</h2>
-                <button onClick={()=>setQueryParams({valeur: recherche, page: page + 1})} className="augmente">
-                    <VscChevronRightCompact size={20}/>
+                <p className="numero_page" aria-live="polite">page {page} sur {nbPages}</p>
+                <button onClick={()=>setQueryParams({valeur: recherche, page: page + 1})} className="augmente"
+                    disabled={page >= nbPages} aria-label="Page suivante">
+                    <VscChevronRightCompact size={20} aria-hidden="true"/>
                 </button>
-            </div>
+            </nav>
         </div>
     )
 }

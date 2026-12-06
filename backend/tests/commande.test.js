@@ -60,7 +60,6 @@ test('crée la commande, baisse le stock et vide le panier', async () => {
     await passer_commande_service(1)
 
     expect(connection.beginTransaction).toHaveBeenCalled()
-    // 2 x 10,50 = 21 € : sous 50 €, la livraison (4,90 €) est ajoutée
     expect(commande).toHaveBeenCalledWith(connection, expect.any(Date), 'en cours', 25.9, 1, '12 rue des Lilas')
     expect(update_product_stock).toHaveBeenCalledWith(connection, 6, 5)
     expect(commande_panier).toHaveBeenCalledWith(connection, 42, 5, 2, 10.5)

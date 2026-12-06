@@ -31,7 +31,7 @@
     border: 1px solid rgb(172, 170, 170);
     border-right: none;
     height: 4vh;
-    color: grey;
+    color: var(--gris-texte);
     border-radius: 7px 0 0 7px;
     padding-left: 0.5rem;
 }
@@ -50,7 +50,8 @@
 
 
 .resultat {
-    color: gray;
+    font-weight: 700;
+    color: var(--gris-texte);
     margin-bottom: 1rem;
     font-size: 0.8rem;
 }
@@ -137,12 +138,14 @@
     color: aliceblue;
 }
 
-.panier_btn h2 {
+.panier_btn .prix_card {
+    font-weight: 700;
+    color: white;
     font-size: 1rem;
 }
 
 .btn_ajouter {
-    background-color: red;
+    background-color: var(--rouge-fond);
     color: aliceblue;
     min-height: 2rem;
     padding-left: 1rem;
@@ -164,7 +167,8 @@
     padding-top: 1rem;
 }
 
-.btn_pagination h2 {
+.btn_pagination .numero_page {
+    font-weight: 700;
     color: aliceblue;
     font-size: 1rem;
 }
@@ -174,7 +178,7 @@
     border: none;
     display: flex;
     margin-right: 1rem;
-    color: grey;
+    color: var(--gris-texte);
 }
 
 .diminu:hover {
@@ -186,7 +190,7 @@
     border: none;
     display: flex;
     margin-left: 1rem;
-    color: grey;
+    color: var(--gris-texte);
 }
 
 .augmente:hover {
@@ -232,4 +236,8 @@
         margin: 1.5rem 0.5rem;
     }
 
+}
+.btn_pagination button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
 }

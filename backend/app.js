@@ -15,8 +15,6 @@ import { Authentificate } from './middleware/verif_token.js';
 import { limiteGlobale } from './middleware/rateLimit.js';
 
 const app = express()
-// En ligne, l'API est derrière des proxys (Vercel, Render) : nécessaire pour que
-// le rate limiting voie la vraie IP du visiteur
 app.set('trust proxy', 1)
 app.use(cors({
     origin: process.env.FRONT_URL || 'http://localhost:5173',

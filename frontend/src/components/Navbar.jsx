@@ -13,14 +13,16 @@ export default function Navbar() {
     const [menuOuvert, setMenuOuvert] = useState(false)
 
     return (
-        <div>
-            <div className="navbar">
+        <header>
+            <nav className="navbar" aria-label="Navigation principale">
                 
-                <button onClick={()=>setMenuOuvert(!menuOuvert)} className='menu_hamburger'>
-                    <AiOutlineMenu size={20}/>
+                <button onClick={()=>setMenuOuvert(!menuOuvert)} className='menu_hamburger'
+                    aria-label={menuOuvert ? 'Fermer le menu' : 'Ouvrir le menu'}
+                    aria-expanded={menuOuvert} aria-controls="menu_mobile">
+                    <AiOutlineMenu size={20} aria-hidden="true"/>
                 </button>
 
-                <div className={`sidebar_accueil ${menuOuvert ? 'ouvert' : ''}`}>
+                <div id="menu_mobile" className={`sidebar_accueil ${menuOuvert ? 'ouvert' : ''}`}>
                     <div className="sidebar_accueil1">
                         <Link to={'/'} className='logo_sidebar'>AutoPIECE</Link>
                         <div className="recherche-navbar_sidebar">
@@ -52,21 +54,21 @@ export default function Navbar() {
                 </div>
                 
                 <div className="navbar2">
-                    <Link to={'/panier'}>
-                        <FaShoppingCart size={25} color='white'/>
+                    <Link to={'/panier'} aria-label="Panier">
+                        <FaShoppingCart size={25} color='white' aria-hidden="true"/>
                     </Link>
                     {profil ? (
-                        <Link  to={ profil?.role === 'admin' ? '/admin' : '/profil'}>
-                            <LuCircleUserRound size={25} color='white'/>
+                        <Link  to={ profil?.role === 'admin' ? '/admin' : '/profil'} aria-label="Mon compte">
+                            <LuCircleUserRound size={25} color='white' aria-hidden="true"/>
                         </Link> 
                     ) : ( 
-                        <Link to={'/login'}>
-                            <LuCircleUserRound size={25} color='white'/>
+                        <Link to={'/login'} aria-label="Se connecter">
+                            <LuCircleUserRound size={25} color='white' aria-hidden="true"/>
                         </Link>
                     )}
                 </div>
-            </div>
+            </nav>
             
-        </div>
+        </header>
     )
 }

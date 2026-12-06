@@ -7,7 +7,7 @@
     margin-top: 3rem;
 }
 
-.footer h1 {
+.footer h2 {
     color: aliceblue;
     font-size: 1.25rem;
     margin-bottom: 1rem;
@@ -15,7 +15,7 @@
 
 .footer1 {
     flex: 0.2;
-    color: grey;
+    color: var(--gris-texte);
 }
 
 .footer2 {
@@ -43,7 +43,7 @@
 .footer3 li {
     text-decoration: none;
     margin-bottom: 0.5rem;
-    color: grey;
+    color: var(--gris-texte);
 }
 
 
@@ -58,7 +58,7 @@
 .footer4 li {
     text-decoration: none;
     margin-bottom: 0.5rem;
-    color: grey;
+    color: var(--gris-texte);
 }
 
 .footer5 {
@@ -70,13 +70,13 @@
     padding: 2rem;
 }
 
-.footer6 h5 {
-    color: gray;
+.footer6 p {
+    color: var(--gris-texte);
 }
 
 .footer_catalogue {
     text-decoration: none;
-    color: grey;
+    color: var(--gris-texte);
 }
 
 
@@ -117,7 +117,7 @@
         flex: 1 1 100%;
     }
 
-    .footer h1 {
+    .footer h2 {
         font-size: 1.1rem;
         margin-bottom: 0.6rem;
     }

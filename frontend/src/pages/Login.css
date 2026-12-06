@@ -35,7 +35,7 @@
 }
 
 .formulaire_login p {
-    color: grey;
+    color: var(--gris-texte);
 }
 
 .formulaire_login input:hover {
@@ -43,9 +43,10 @@
 }
 
 .formulaire_login button {
+    color: white;
     width: 50%;
     height: 5vh;
-    background-color: red;
+    background-color: var(--rouge-fond);
     border: 1px solid white;
     border-radius: 15px;
     font-weight: 700;

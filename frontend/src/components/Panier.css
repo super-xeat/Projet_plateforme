@@ -5,7 +5,7 @@
     height: 100vh;
     display: flex;
     justify-content: center;
-    color: red;  
+    color: var(--rouge-texte);  
     padding: 3rem;
 }
 
@@ -19,11 +19,12 @@
 }
 
 .btn_delete_all {
+    color: white;
     height: 6vh;
     display: flex;
     align-items: center;
     padding: 1rem;
-    background-color: red;
+    background-color: var(--rouge-fond);
     border-radius: 10px;
 }
 
@@ -35,6 +36,8 @@
 .nb_article {
     padding-bottom: 2rem;
     color: aliceblue;
+    font-size: 1.5rem;
+    font-weight: 700;
 }
 
 
@@ -81,7 +84,7 @@
     border: none;
     padding-left: 1rem;
     padding-right: 1rem;
-    background-color: red;
+    background-color: var(--rouge-fond);
     padding: 1rem;
     font-weight: 900;
     font-size: 1rem;
@@ -137,7 +140,7 @@
 .trash_btn {
     background: none;
     border: none;
-    color: grey;
+    color: var(--gris-texte);
     margin-left: 2rem;
 }
 
