@@ -26,12 +26,12 @@ export default function Login() {
                 <div className="champ">
                     <label htmlFor="login_email">Adresse e-mail</label>
                     <input id="login_email" onChange={(e)=>setEmail(e.target.value)} type="email" value={email}
-                        placeholder="nom@domaine.fr" autoComplete="email" required/>
+                        placeholder="email" autoComplete="email" required/>
                 </div>
                 <div className="champ">
                     <label htmlFor="login_password">Mot de passe</label>
                     <input id="login_password" onChange={(e)=>setPassword(e.target.value)} type="password" value={password}
-                        autoComplete="current-password" required/>
+                     placeholder="mot de passe"   autoComplete="current-password" required/>
                 </div>
                 <button type="submit">Se connecter</button>
                 <p>Pas encore de compte ? <Link to={'/register'} className="lien_formulaire">Créer un compte</Link></p>
